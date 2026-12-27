@@ -1,0 +1,6040 @@
+{
+  "options": {
+    "seed": 2027,
+    "daily": 50,
+    "trees": 128,
+    "width": 4,
+    "minimum": 0,
+    "clusters": 0,
+    "extended": true
+  },
+  "quality": {
+    "files": [
+      {
+        "file": "hsl-demo.csv.gz",
+        "sha256": "0fe1db1234ada85e75c9de467f7327d79bbfcf359940e889d31a309cc9124adf",
+        "raw": 48000,
+        "valid": 47029,
+        "invalid": 971,
+        "overlap": 25,
+        "reasons": {
+          "duplicate": 0,
+          "bad_time": 0,
+          "time_order": 0,
+          "bad_station": 0,
+          "bad_distance": 971,
+          "bad_duration": 25
+        },
+        "same": 2036,
+        "exact_seconds": 1456,
+        "duration_source": "column",
+        "mapping": {
+          "start": "Departure",
+          "end": "Return",
+          "a": "Departure station id",
+          "b": "Return station id",
+          "meters": "Covered distance (m)",
+          "seconds": "Duration (sec.)",
+          "origin": "Departure station name",
+          "destination": "Return station name"
+        },
+        "distance_unit": "m",
+        "duration_unit": "s",
+        "timezone": "Europe/Helsinki",
+        "encoding": "utf-8-sig",
+        "median_seconds": 705.0,
+        "median_meters": 2125.0
+      }
+    ],
+    "raw": 48000,
+    "valid": 47029,
+    "invalid": 971,
+    "outside": 4,
+    "skipped": 0,
+    "splits": {
+      "history": {
+        "count": 11792,
+        "start": "2025-05-01T00:14:08+03:00",
+        "end": "2025-05-31T23:45:40+03:00"
+      },
+      "train": {
+        "count": 11783,
+        "start": "2025-06-01T00:02:05+03:00",
+        "end": "2025-06-30T23:52:04+03:00"
+      },
+      "validation": {
+        "count": 11720,
+        "start": "2025-07-01T00:17:52+03:00",
+        "end": "2025-07-31T23:54:40+03:00"
+      },
+      "test": {
+        "count": 11730,
+        "start": "2025-08-01T00:03:44+03:00",
+        "end": "2025-08-31T23:02:31+03:00"
+      }
+    },
+    "scheme": "months",
+    "reasons": {
+      "duplicate": 0,
+      "bad_time": 0,
+      "time_order": 0,
+      "bad_station": 0,
+      "bad_distance": 971,
+      "bad_duration": 25
+    },
+    "overlap": 25
+  },
+  "minimum": 20,
+  "minimum_grid": [
+    {
+      "minimum": 10,
+      "mae_log": 0.29961553694761217,
+      "coverage": 1.0
+    },
+    {
+      "minimum": 20,
+      "mae_log": 0.29906632335236144,
+      "coverage": 1.0
+    },
+    {
+      "minimum": 30,
+      "mae_log": 0.3063797368792653,
+      "coverage": 0.9840443686006826
+    }
+  ],
+  "cluster_grid": {
+    "k": 4,
+    "grid": [
+      {
+        "k": 3,
+        "silhouette": 0.20954972156127044,
+        "ari": 0.5722473316184531,
+        "smallest": 0.2357508532423208,
+        "merit": 0.29538682130403837
+      },
+      {
+        "k": 4,
+        "silhouette": 0.24970027040984788,
+        "ari": 0.7315677751539313,
+        "smallest": 0.17943686006825937,
+        "merit": 0.3594354366829376
+      },
+      {
+        "k": 5,
+        "silhouette": 0.271071666199431,
+        "ari": 0.5421999133609959,
+        "smallest": 0.048464163822525594,
+        "merit": 0.3524016532035804
+      },
+      {
+        "k": 6,
+        "silhouette": 0.2816441925676011,
+        "ari": 0.421936002992984,
+        "smallest": 0.048464163822525594,
+        "merit": 0.3449345930165487
+      },
+      {
+        "k": 7,
+        "silhouette": 0.2641466066919978,
+        "ari": 0.5709428442147485,
+        "smallest": 0.048464163822525594,
+        "merit": 0.34978803332421005
+      },
+      {
+        "k": 8,
+        "silhouette": 0.2699798388859031,
+        "ari": 0.4922702782704044,
+        "smallest": 0.01356655290102389,
+        "merit": 0.34382038062646375
+      }
+    ],
+    "sample": 1800
+  },
+  "audit": {
+    "days": [
+      "2025-08-01",
+      "2025-08-02",
+      "2025-08-03",
+      "2025-08-04",
+      "2025-08-05",
+      "2025-08-06",
+      "2025-08-07",
+      "2025-08-08",
+      "2025-08-09",
+      "2025-08-10",
+      "2025-08-11",
+      "2025-08-12",
+      "2025-08-13",
+      "2025-08-14",
+      "2025-08-15",
+      "2025-08-16",
+      "2025-08-17",
+      "2025-08-18",
+      "2025-08-19",
+      "2025-08-20",
+      "2025-08-21",
+      "2025-08-22",
+      "2025-08-23",
+      "2025-08-24",
+      "2025-08-25",
+      "2025-08-26",
+      "2025-08-27",
+      "2025-08-28",
+      "2025-08-29",
+      "2025-08-30",
+      "2025-08-31"
+    ],
+    "daily_total": [
+      425,
+      410,
+      432,
+      416,
+      376,
+      443,
+      447,
+      370,
+      420,
+      356,
+      464,
+      363,
+      528,
+      497,
+      418,
+      317,
+      314,
+      432,
+      427,
+      458,
+      419,
+      395,
+      326,
+      245,
+      308,
+      384,
+      386,
+      404,
+      176,
+      173,
+      201
+    ],
+    "daily_same": [
+      0.047058823529411764,
+      0.06097560975609756,
+      0.07407407407407407,
+      0.052884615384615384,
+      0.0398936170212766,
+      0.024830699774266364,
+      0.06263982102908278,
+      0.03513513513513514,
+      0.07142857142857142,
+      0.05898876404494382,
+      0.028017241379310345,
+      0.0440771349862259,
+      0.022727272727272728,
+      0.03621730382293763,
+      0.05741626794258373,
+      0.050473186119873815,
+      0.050955414012738856,
+      0.05555555555555555,
+      0.04449648711943794,
+      0.03275109170305677,
+      0.03579952267303103,
+      0.043037974683544304,
+      0.05828220858895705,
+      0.044897959183673466,
+      0.02922077922077922,
+      0.036458333333333336,
+      0.04404145077720207,
+      0.0297029702970297,
+      0.03977272727272727,
+      0.028901734104046242,
+      0.06467661691542288
+    ],
+    "daily_median_seconds": [
+      703.0,
+      749.0,
+      787.5,
+      690.5,
+      643.0,
+      661.0,
+      657.0,
+      703.5,
+      768.5,
+      704.0,
+      698.5,
+      666.0,
+      685.5,
+      703.0,
+      744.5,
+      721.0,
+      689.5,
+      649.5,
+      745.0,
+      625.0,
+      616.0,
+      620.0,
+      775.0,
+      734.0,
+      585.5,
+      607.0,
+      659.0,
+      686.0,
+      560.0,
+      620.0,
+      669.0
+    ],
+    "clock_total": 11730,
+    "clock_flags": 207,
+    "clock_rate": 0.01764705882352941,
+    "limit": 60,
+    "metrics": [
+      {
+        "method": "iqr",
+        "name": "全局 IQR",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 21,
+        "rate": 0.013548387096774193,
+        "lift": 0.7677419354838709,
+        "same": 269,
+        "sparse": 1547,
+        "median_seconds": 2444.0,
+        "median_meters": 4277.5,
+        "day_hits": [
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          3,
+          3,
+          0
+        ],
+        "threshold_counts": {
+          "30": 26,
+          "60": 21,
+          "300": 17
+        },
+        "shared": 833,
+        "jaccard": 0.3674459638288487
+      },
+      {
+        "method": "base",
+        "name": "基础孤立森林",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 27,
+        "rate": 0.017419354838709676,
+        "lift": 0.9870967741935484,
+        "same": 529,
+        "sparse": 1528,
+        "median_seconds": 1455.5,
+        "median_meters": 1646.5,
+        "day_hits": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          1,
+          3,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          1,
+          3,
+          1,
+          0
+        ],
+        "threshold_counts": {
+          "30": 33,
+          "60": 27,
+          "300": 23
+        },
+        "shared": 1311,
+        "jaccard": 0.732811626607043
+      },
+      {
+        "method": "context",
+        "name": "分层孤立森林",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 33,
+        "rate": 0.02129032258064516,
+        "lift": 1.206451612903226,
+        "same": 528,
+        "sparse": 1530,
+        "median_seconds": 1316.0,
+        "median_meters": 1836.0,
+        "day_hits": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          1,
+          3,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1,
+          3,
+          1,
+          0
+        ],
+        "threshold_counts": {
+          "30": 39,
+          "60": 33,
+          "300": 28
+        },
+        "shared": 1550,
+        "jaccard": 1.0
+      },
+      {
+        "method": "no_od",
+        "name": "移除站点对",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 35,
+        "rate": 0.02258064516129032,
+        "lift": 1.2795698924731183,
+        "same": 529,
+        "sparse": 1533,
+        "median_seconds": 1298.5,
+        "median_meters": 1799.0,
+        "day_hits": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1,
+          3,
+          1,
+          0
+        ],
+        "threshold_counts": {
+          "30": 41,
+          "60": 35,
+          "300": 29
+        },
+        "shared": 1474,
+        "jaccard": 0.906519065190652
+      },
+      {
+        "method": "no_slot",
+        "name": "移除时段分组",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 34,
+        "rate": 0.02193548387096774,
+        "lift": 1.243010752688172,
+        "same": 529,
+        "sparse": 1532,
+        "median_seconds": 1277.0,
+        "median_meters": 1834.0,
+        "day_hits": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          1,
+          3,
+          0,
+          3,
+          1,
+          0
+        ],
+        "threshold_counts": {
+          "30": 40,
+          "60": 34,
+          "300": 29
+        },
+        "shared": 1423,
+        "jaccard": 0.8485390578413834
+      },
+      {
+        "method": "no_same",
+        "name": "合并同站参照",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 32,
+        "rate": 0.02064516129032258,
+        "lift": 1.1698924731182796,
+        "same": 529,
+        "sparse": 1528,
+        "median_seconds": 1228.0,
+        "median_meters": 1754.0,
+        "day_hits": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          1,
+          3,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          3,
+          1,
+          0
+        ],
+        "threshold_counts": {
+          "30": 38,
+          "60": 32,
+          "300": 27
+        },
+        "shared": 1428,
+        "jaccard": 0.854066985645933
+      },
+      {
+        "method": "elapsed",
+        "name": "按时间戳时长重训",
+        "selected": 1550,
+        "checked": 0,
+        "flagged": null,
+        "rate": null,
+        "lift": null,
+        "same": 529,
+        "sparse": 1529,
+        "median_seconds": 1191.0,
+        "median_meters": 1781.0,
+        "day_hits": [],
+        "threshold_counts": {},
+        "shared": 1355,
+        "jaccard": 0.7765042979942693
+      },
+      {
+        "method": "random",
+        "name": "随机对照",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 25,
+        "rate": 0.016129032258064516,
+        "lift": 0.9139784946236559,
+        "same": 68,
+        "sparse": 1540,
+        "median_seconds": 677.0,
+        "median_meters": 2034.5,
+        "day_hits": [
+          2,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          2,
+          0
+        ],
+        "threshold_counts": {
+          "30": 32,
+          "60": 25,
+          "300": 21
+        },
+        "shared": 217,
+        "jaccard": 0.07526881720430108
+      },
+      {
+        "method": "balanced",
+        "name": "分组配额",
+        "selected": 1550,
+        "checked": 1550,
+        "flagged": 29,
+        "rate": 0.01870967741935484,
+        "lift": 1.060215053763441,
+        "same": 70,
+        "sparse": 1523,
+        "median_seconds": 1221.5,
+        "median_meters": 2113.0,
+        "day_hits": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          1,
+          3,
+          0,
+          2,
+          1,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          3,
+          1,
+          0
+        ],
+        "threshold_counts": {
+          "30": 35,
+          "60": 29,
+          "300": 25
+        },
+        "shared": 1092,
+        "jaccard": 0.5438247011952191
+      }
+    ],
+    "overlap": [
+      {
+        "a": "iqr",
+        "b": "base",
+        "shared": 879,
+        "jaccard": 0.39576767221972087
+      },
+      {
+        "a": "iqr",
+        "b": "context",
+        "shared": 833,
+        "jaccard": 0.3674459638288487
+      },
+      {
+        "a": "iqr",
+        "b": "no_od",
+        "shared": 817,
+        "jaccard": 0.357862461673237
+      },
+      {
+        "a": "iqr",
+        "b": "no_slot",
+        "shared": 801,
+        "jaccard": 0.34841235319704217
+      },
+      {
+        "a": "iqr",
+        "b": "no_same",
+        "shared": 780,
+        "jaccard": 0.33620689655172414
+      },
+      {
+        "a": "iqr",
+        "b": "elapsed",
+        "shared": 751,
+        "jaccard": 0.31971051511281395
+      },
+      {
+        "a": "iqr",
+        "b": "random",
+        "shared": 227,
+        "jaccard": 0.07901148625130526
+      },
+      {
+        "a": "iqr",
+        "b": "balanced",
+        "shared": 776,
+        "jaccard": 0.33390705679862304
+      },
+      {
+        "a": "base",
+        "b": "context",
+        "shared": 1311,
+        "jaccard": 0.732811626607043
+      },
+      {
+        "a": "base",
+        "b": "no_od",
+        "shared": 1312,
+        "jaccard": 0.7337807606263982
+      },
+      {
+        "a": "base",
+        "b": "no_slot",
+        "shared": 1285,
+        "jaccard": 0.7079889807162535
+      },
+      {
+        "a": "base",
+        "b": "no_same",
+        "shared": 1260,
+        "jaccard": 0.6847826086956522
+      },
+      {
+        "a": "base",
+        "b": "elapsed",
+        "shared": 1236,
+        "jaccard": 0.6630901287553648
+      },
+      {
+        "a": "base",
+        "b": "random",
+        "shared": 214,
+        "jaccard": 0.07415107415107415
+      },
+      {
+        "a": "base",
+        "b": "balanced",
+        "shared": 978,
+        "jaccard": 0.46088595664467485
+      },
+      {
+        "a": "context",
+        "b": "no_od",
+        "shared": 1474,
+        "jaccard": 0.906519065190652
+      },
+      {
+        "a": "context",
+        "b": "no_slot",
+        "shared": 1423,
+        "jaccard": 0.8485390578413834
+      },
+      {
+        "a": "context",
+        "b": "no_same",
+        "shared": 1428,
+        "jaccard": 0.854066985645933
+      },
+      {
+        "a": "context",
+        "b": "elapsed",
+        "shared": 1355,
+        "jaccard": 0.7765042979942693
+      },
+      {
+        "a": "context",
+        "b": "random",
+        "shared": 217,
+        "jaccard": 0.07526881720430108
+      },
+      {
+        "a": "context",
+        "b": "balanced",
+        "shared": 1092,
+        "jaccard": 0.5438247011952191
+      },
+      {
+        "a": "no_od",
+        "b": "no_slot",
+        "shared": 1417,
+        "jaccard": 0.8419489007724302
+      },
+      {
+        "a": "no_od",
+        "b": "no_same",
+        "shared": 1423,
+        "jaccard": 0.8485390578413834
+      },
+      {
+        "a": "no_od",
+        "b": "elapsed",
+        "shared": 1352,
+        "jaccard": 0.7734553775743707
+      },
+      {
+        "a": "no_od",
+        "b": "random",
+        "shared": 208,
+        "jaccard": 0.07192254495159059
+      },
+      {
+        "a": "no_od",
+        "b": "balanced",
+        "shared": 1086,
+        "jaccard": 0.5392254220456802
+      },
+      {
+        "a": "no_slot",
+        "b": "no_same",
+        "shared": 1422,
+        "jaccard": 0.8474374255065554
+      },
+      {
+        "a": "no_slot",
+        "b": "elapsed",
+        "shared": 1346,
+        "jaccard": 0.7673888255416191
+      },
+      {
+        "a": "no_slot",
+        "b": "random",
+        "shared": 216,
+        "jaccard": 0.07489597780859916
+      },
+      {
+        "a": "no_slot",
+        "b": "balanced",
+        "shared": 1066,
+        "jaccard": 0.5240904621435595
+      },
+      {
+        "a": "no_same",
+        "b": "elapsed",
+        "shared": 1354,
+        "jaccard": 0.7754868270332188
+      },
+      {
+        "a": "no_same",
+        "b": "random",
+        "shared": 214,
+        "jaccard": 0.07415107415107415
+      },
+      {
+        "a": "no_same",
+        "b": "balanced",
+        "shared": 1064,
+        "jaccard": 0.5225933202357563
+      },
+      {
+        "a": "elapsed",
+        "b": "random",
+        "shared": 212,
+        "jaccard": 0.07340720221606649
+      },
+      {
+        "a": "elapsed",
+        "b": "balanced",
+        "shared": 966,
+        "jaccard": 0.4526710402999063
+      },
+      {
+        "a": "random",
+        "b": "balanced",
+        "shared": 204,
+        "jaccard": 0.07044198895027624
+      }
+    ],
+    "paired": {
+      "iqr": {
+        "mean": 0.3870967741935484,
+        "wins": 13,
+        "ties": 13,
+        "interval": [
+          0.03145161290322608,
+          0.7419354838709677
+        ]
+      },
+      "base": {
+        "mean": 0.1935483870967742,
+        "wins": 4,
+        "ties": 27,
+        "interval": [
+          0.03225806451612903,
+          0.41935483870967744
+        ]
+      },
+      "balanced": {
+        "mean": 0.12903225806451613,
+        "wins": 9,
+        "ties": 17,
+        "interval": [
+          -0.16129032258064516,
+          0.41935483870967744
+        ]
+      },
+      "no_od": {
+        "mean": -0.06451612903225806,
+        "wins": 0,
+        "ties": 29,
+        "interval": [
+          -0.16129032258064516,
+          0.0
+        ]
+      },
+      "no_slot": {
+        "mean": -0.03225806451612903,
+        "wins": 1,
+        "ties": 28,
+        "interval": [
+          -0.12903225806451613,
+          0.06451612903225806
+        ]
+      },
+      "no_same": {
+        "mean": 0.03225806451612903,
+        "wins": 1,
+        "ties": 30,
+        "interval": [
+          0.0,
+          0.0967741935483871
+        ]
+      },
+      "random": {
+        "mean": 0.25806451612903225,
+        "wins": 12,
+        "ties": 12,
+        "interval": [
+          -0.0967741935483871,
+          0.6129032258064516
+        ]
+      }
+    }
+  },
+  "overview": {
+    "levels": [
+      {
+        "level": 0,
+        "title": "参照不足",
+        "n": 0,
+        "picked": 0
+      },
+      {
+        "level": 1,
+        "title": "站点对 · 时段 · 星期类型",
+        "n": 0,
+        "picked": 0
+      },
+      {
+        "level": 2,
+        "title": "相同站点对",
+        "n": 97,
+        "picked": 27
+      },
+      {
+        "level": 3,
+        "title": "里程段 · 时段",
+        "n": 11132,
+        "picked": 1443
+      },
+      {
+        "level": 4,
+        "title": "相近里程",
+        "n": 501,
+        "picked": 80
+      }
+    ],
+    "heat": [
+      [
+        20,
+        8,
+        7,
+        6,
+        6,
+        2,
+        17,
+        81,
+        118,
+        76,
+        50,
+        62,
+        81,
+        66,
+        95,
+        117,
+        198,
+        167,
+        101,
+        100,
+        111,
+        66,
+        41,
+        20
+      ],
+      [
+        6,
+        3,
+        3,
+        5,
+        4,
+        5,
+        25,
+        73,
+        93,
+        73,
+        61,
+        65,
+        83,
+        69,
+        68,
+        113,
+        175,
+        161,
+        133,
+        98,
+        105,
+        80,
+        32,
+        14
+      ],
+      [
+        7,
+        5,
+        5,
+        4,
+        5,
+        3,
+        22,
+        86,
+        152,
+        83,
+        62,
+        59,
+        84,
+        71,
+        89,
+        139,
+        210,
+        156,
+        179,
+        135,
+        115,
+        75,
+        56,
+        14
+      ],
+      [
+        9,
+        8,
+        5,
+        2,
+        1,
+        10,
+        26,
+        90,
+        139,
+        89,
+        46,
+        59,
+        70,
+        90,
+        115,
+        126,
+        162,
+        182,
+        151,
+        120,
+        110,
+        78,
+        65,
+        26
+      ],
+      [
+        25,
+        14,
+        5,
+        9,
+        1,
+        12,
+        24,
+        92,
+        118,
+        90,
+        66,
+        81,
+        98,
+        107,
+        96,
+        144,
+        157,
+        152,
+        128,
+        99,
+        100,
+        77,
+        50,
+        37
+      ],
+      [
+        47,
+        28,
+        19,
+        7,
+        13,
+        7,
+        9,
+        13,
+        30,
+        66,
+        70,
+        106,
+        126,
+        131,
+        129,
+        113,
+        125,
+        126,
+        103,
+        92,
+        85,
+        73,
+        72,
+        66
+      ],
+      [
+        51,
+        47,
+        29,
+        17,
+        9,
+        14,
+        1,
+        6,
+        20,
+        30,
+        59,
+        95,
+        91,
+        108,
+        116,
+        119,
+        132,
+        121,
+        119,
+        113,
+        84,
+        68,
+        50,
+        35
+      ]
+    ],
+    "hits": [
+      [
+        6,
+        5,
+        4,
+        4,
+        3,
+        1,
+        4,
+        12,
+        12,
+        13,
+        6,
+        12,
+        13,
+        3,
+        7,
+        3,
+        10,
+        16,
+        10,
+        13,
+        9,
+        9,
+        12,
+        9
+      ],
+      [
+        4,
+        2,
+        3,
+        4,
+        2,
+        2,
+        11,
+        17,
+        4,
+        15,
+        5,
+        9,
+        9,
+        8,
+        11,
+        12,
+        13,
+        7,
+        11,
+        8,
+        12,
+        12,
+        10,
+        9
+      ],
+      [
+        4,
+        4,
+        2,
+        1,
+        1,
+        2,
+        6,
+        13,
+        17,
+        9,
+        9,
+        6,
+        13,
+        6,
+        13,
+        17,
+        16,
+        9,
+        15,
+        4,
+        10,
+        10,
+        8,
+        5
+      ],
+      [
+        3,
+        5,
+        3,
+        2,
+        1,
+        4,
+        7,
+        21,
+        12,
+        14,
+        9,
+        6,
+        3,
+        7,
+        8,
+        10,
+        10,
+        11,
+        11,
+        12,
+        8,
+        19,
+        16,
+        10
+      ],
+      [
+        11,
+        6,
+        2,
+        6,
+        1,
+        6,
+        3,
+        16,
+        18,
+        8,
+        7,
+        11,
+        18,
+        10,
+        8,
+        7,
+        8,
+        13,
+        11,
+        11,
+        16,
+        19,
+        11,
+        8
+      ],
+      [
+        17,
+        11,
+        9,
+        1,
+        5,
+        3,
+        4,
+        4,
+        10,
+        11,
+        15,
+        13,
+        22,
+        12,
+        16,
+        11,
+        10,
+        16,
+        8,
+        14,
+        9,
+        12,
+        12,
+        11
+      ],
+      [
+        19,
+        20,
+        10,
+        5,
+        4,
+        7,
+        0,
+        1,
+        5,
+        8,
+        11,
+        23,
+        13,
+        7,
+        14,
+        13,
+        15,
+        10,
+        17,
+        10,
+        6,
+        12,
+        9,
+        12
+      ]
+    ],
+    "hours": [
+      165,
+      113,
+      73,
+      50,
+      39,
+      53,
+      124,
+      441,
+      670,
+      507,
+      414,
+      527,
+      633,
+      642,
+      708,
+      871,
+      1159,
+      1065,
+      914,
+      757,
+      710,
+      517,
+      366,
+      212
+    ],
+    "routes": [
+      {
+        "a": "547",
+        "b": "541",
+        "n": 29,
+        "picks": 10,
+        "origin": "Jämeräntaival",
+        "destination": "Aalto-yliopisto (M), Korkeakouluaukio",
+        "seconds": 198.0,
+        "meters": 692.0,
+        "rate": 344.82758620689657
+      },
+      {
+        "a": "125",
+        "b": "404",
+        "n": 25,
+        "picks": 6,
+        "origin": "Arielinkatu",
+        "destination": "Sompasaari",
+        "seconds": 216.0,
+        "meters": 586.0,
+        "rate": 240.0
+      },
+      {
+        "a": "404",
+        "b": "125",
+        "n": 25,
+        "picks": 9,
+        "origin": "Sompasaari",
+        "destination": "Arielinkatu",
+        "seconds": 179.0,
+        "meters": 579.0,
+        "rate": 360.0
+      },
+      {
+        "a": "541",
+        "b": "547",
+        "n": 18,
+        "picks": 2,
+        "origin": "Aalto-yliopisto (M), Korkeakouluaukio",
+        "destination": "Jämeräntaival",
+        "seconds": 247.5,
+        "meters": 705.0,
+        "rate": 111.11111111111111
+      },
+      {
+        "a": "541",
+        "b": "545",
+        "n": 16,
+        "picks": 5,
+        "origin": "Aalto-yliopisto (M), Korkeakouluaukio",
+        "destination": "Sähkömies",
+        "seconds": 155.5,
+        "meters": 549.0,
+        "rate": 312.5
+      },
+      {
+        "a": "729",
+        "b": "710",
+        "n": 15,
+        "picks": 0,
+        "origin": "Leppävaaranaukio",
+        "destination": "Kössi Koskisen aukio",
+        "seconds": 309.0,
+        "meters": 1018.0,
+        "rate": 0.0
+      },
+      {
+        "a": "030",
+        "b": "067",
+        "n": 14,
+        "picks": 0,
+        "origin": "Itämerentori",
+        "destination": "Perämiehenkatu",
+        "seconds": 428.5,
+        "meters": 1359.5,
+        "rate": 0.0
+      },
+      {
+        "a": "030",
+        "b": "402",
+        "n": 14,
+        "picks": 2,
+        "origin": "Itämerentori",
+        "destination": "Bermudankuja",
+        "seconds": 590.0,
+        "meters": 1316.5,
+        "rate": 142.85714285714286
+      },
+      {
+        "a": "030",
+        "b": "059",
+        "n": 13,
+        "picks": 0,
+        "origin": "Itämerentori",
+        "destination": "Salmisaarenranta",
+        "seconds": 331.0,
+        "meters": 984.0,
+        "rate": 0.0
+      },
+      {
+        "a": "243",
+        "b": "125",
+        "n": 13,
+        "picks": 0,
+        "origin": "Mustikkamaa",
+        "destination": "Arielinkatu",
+        "seconds": 434.0,
+        "meters": 1310.0,
+        "rate": 0.0
+      },
+      {
+        "a": "030",
+        "b": "006",
+        "n": 12,
+        "picks": 0,
+        "origin": "Itämerentori",
+        "destination": "Hietalahdentori",
+        "seconds": 320.5,
+        "meters": 1029.0,
+        "rate": 0.0
+      },
+      {
+        "a": "259",
+        "b": "255",
+        "n": 12,
+        "picks": 0,
+        "origin": "Petter Wetterin tie",
+        "destination": "Laivalahden puistotie",
+        "seconds": 193.0,
+        "meters": 616.0,
+        "rate": 0.0
+      },
+      {
+        "a": "271",
+        "b": "262",
+        "n": 12,
+        "picks": 2,
+        "origin": "Prinsessantie",
+        "destination": "Siilitie (M)",
+        "seconds": 260.0,
+        "meters": 834.0,
+        "rate": 166.66666666666666
+      },
+      {
+        "a": "064",
+        "b": "030",
+        "n": 11,
+        "picks": 2,
+        "origin": "Tyynenmerenkatu",
+        "destination": "Itämerentori",
+        "seconds": 309.0,
+        "meters": 967.0,
+        "rate": 181.8181818181818
+      },
+      {
+        "a": "201",
+        "b": "030",
+        "n": 11,
+        "picks": 1,
+        "origin": "Länsisatamankuja",
+        "destination": "Itämerentori",
+        "seconds": 251.0,
+        "meters": 986.0,
+        "rate": 90.9090909090909
+      },
+      {
+        "a": "710",
+        "b": "729",
+        "n": 11,
+        "picks": 0,
+        "origin": "Kössi Koskisen aukio",
+        "destination": "Leppävaaranaukio",
+        "seconds": 305.0,
+        "meters": 1045.0,
+        "rate": 0.0
+      },
+      {
+        "a": "029",
+        "b": "030",
+        "n": 10,
+        "picks": 4,
+        "origin": "Baana",
+        "destination": "Itämerentori",
+        "seconds": 210.0,
+        "meters": 507.0,
+        "rate": 400.0
+      },
+      {
+        "a": "059",
+        "b": "030",
+        "n": 10,
+        "picks": 1,
+        "origin": "Salmisaarenranta",
+        "destination": "Itämerentori",
+        "seconds": 340.0,
+        "meters": 945.0,
+        "rate": 100.0
+      },
+      {
+        "a": "126",
+        "b": "134",
+        "n": 10,
+        "picks": 0,
+        "origin": "Kalasatama (M)",
+        "destination": "Haukilahdenkatu",
+        "seconds": 502.0,
+        "meters": 1529.0,
+        "rate": 0.0
+      },
+      {
+        "a": "143",
+        "b": "054",
+        "n": 10,
+        "picks": 2,
+        "origin": "Kuikkarinne",
+        "destination": "Gyldenintie",
+        "seconds": 199.5,
+        "meters": 584.5,
+        "rate": 200.0
+      },
+      {
+        "a": "399",
+        "b": "215",
+        "n": 10,
+        "picks": 0,
+        "origin": "Vähäntuvantie",
+        "destination": "Pitäjänmäen asema",
+        "seconds": 334.5,
+        "meters": 1205.0,
+        "rate": 0.0
+      },
+      {
+        "a": "402",
+        "b": "030",
+        "n": 10,
+        "picks": 2,
+        "origin": "Bermudankuja",
+        "destination": "Itämerentori",
+        "seconds": 384.0,
+        "meters": 1304.0,
+        "rate": 200.0
+      },
+      {
+        "a": "018",
+        "b": "015",
+        "n": 9,
+        "picks": 3,
+        "origin": "Porthania",
+        "destination": "Ritarikatu",
+        "seconds": 225.0,
+        "meters": 616.0,
+        "rate": 333.3333333333333
+      },
+      {
+        "a": "020",
+        "b": "041",
+        "n": 9,
+        "picks": 1,
+        "origin": "Kaisaniemenpuisto",
+        "destination": "Ympyrätalo",
+        "seconds": 459.0,
+        "meters": 1439.0,
+        "rate": 111.11111111111111
+      },
+      {
+        "a": "030",
+        "b": "005",
+        "n": 9,
+        "picks": 0,
+        "origin": "Itämerentori",
+        "destination": "Sepänkatu",
+        "seconds": 472.0,
+        "meters": 1678.0,
+        "rate": 0.0
+      },
+      {
+        "a": "041",
+        "b": "020",
+        "n": 9,
+        "picks": 2,
+        "origin": "Ympyrätalo",
+        "destination": "Kaisaniemenpuisto",
+        "seconds": 418.0,
+        "meters": 1435.0,
+        "rate": 222.22222222222223
+      },
+      {
+        "a": "125",
+        "b": "243",
+        "n": 9,
+        "picks": 0,
+        "origin": "Arielinkatu",
+        "destination": "Mustikkamaa",
+        "seconds": 484.0,
+        "meters": 1402.0,
+        "rate": 0.0
+      },
+      {
+        "a": "134",
+        "b": "134",
+        "n": 9,
+        "picks": 0,
+        "origin": "Haukilahdenkatu",
+        "destination": "Haukilahdenkatu",
+        "seconds": 490.0,
+        "meters": 1357.0,
+        "rate": 0.0
+      },
+      {
+        "a": "275",
+        "b": "272",
+        "n": 9,
+        "picks": 4,
+        "origin": "Itäkeskus (M)",
+        "destination": "Marjaniementie",
+        "seconds": 188.0,
+        "meters": 626.0,
+        "rate": 444.44444444444446
+      },
+      {
+        "a": "611",
+        "b": "625",
+        "n": 9,
+        "picks": 0,
+        "origin": "Matinkartanontie",
+        "destination": "Suomenlahdentie",
+        "seconds": 304.0,
+        "meters": 1057.0,
+        "rate": 0.0
+      },
+      {
+        "a": "625",
+        "b": "611",
+        "n": 9,
+        "picks": 1,
+        "origin": "Suomenlahdentie",
+        "destination": "Matinkartanontie",
+        "seconds": 308.0,
+        "meters": 1053.0,
+        "rate": 111.11111111111111
+      },
+      {
+        "a": "006",
+        "b": "030",
+        "n": 8,
+        "picks": 0,
+        "origin": "Hietalahdentori",
+        "destination": "Itämerentori",
+        "seconds": 396.0,
+        "meters": 1077.0,
+        "rate": 0.0
+      },
+      {
+        "a": "044",
+        "b": "045",
+        "n": 8,
+        "picks": 0,
+        "origin": "Sörnäinen (M)",
+        "destination": "Brahen kenttä",
+        "seconds": 201.5,
+        "meters": 547.0,
+        "rate": 0.0
+      },
+      {
+        "a": "063",
+        "b": "021",
+        "n": 8,
+        "picks": 1,
+        "origin": "Jätkäsaarenlaituri",
+        "destination": "Töölönlahdenkatu",
+        "seconds": 512.5,
+        "meters": 1845.0,
+        "rate": 125.0
+      },
+      {
+        "a": "113",
+        "b": "044",
+        "n": 8,
+        "picks": 2,
+        "origin": "Pasilan asema",
+        "destination": "Sörnäinen (M)",
+        "seconds": 608.0,
+        "meters": 2279.5,
+        "rate": 250.0
+      },
+      {
+        "a": "125",
+        "b": "012",
+        "n": 8,
+        "picks": 0,
+        "origin": "Arielinkatu",
+        "destination": "Kanavaranta",
+        "seconds": 851.0,
+        "meters": 2936.0,
+        "rate": 0.0
+      },
+      {
+        "a": "126",
+        "b": "127",
+        "n": 8,
+        "picks": 7,
+        "origin": "Kalasatama (M)",
+        "destination": "Teurastamo",
+        "seconds": 168.5,
+        "meters": 409.0,
+        "rate": 875.0
+      },
+      {
+        "a": "260",
+        "b": "258",
+        "n": 8,
+        "picks": 0,
+        "origin": "Herttoniemi (M)",
+        "destination": "Abraham Wetterin tie",
+        "seconds": 250.5,
+        "meters": 837.0,
+        "rate": 0.0
+      },
+      {
+        "a": "309",
+        "b": "309",
+        "n": 8,
+        "picks": 0,
+        "origin": "Kaivonkatsojanpuisto",
+        "destination": "Kaivonkatsojanpuisto",
+        "seconds": 1314.0,
+        "meters": 1534.0,
+        "rate": 0.0
+      },
+      {
+        "a": "404",
+        "b": "202",
+        "n": 8,
+        "picks": 0,
+        "origin": "Sompasaari",
+        "destination": "Merihaka",
+        "seconds": 375.5,
+        "meters": 1194.0,
+        "rate": 0.0
+      },
+      {
+        "a": "519",
+        "b": "527",
+        "n": 8,
+        "picks": 0,
+        "origin": "Tapionaukio",
+        "destination": "Otsolahti",
+        "seconds": 262.0,
+        "meters": 803.0,
+        "rate": 0.0
+      },
+      {
+        "a": "541",
+        "b": "543",
+        "n": 8,
+        "picks": 2,
+        "origin": "Aalto-yliopisto (M), Korkeakouluaukio",
+        "destination": "Otaranta",
+        "seconds": 219.0,
+        "meters": 726.5,
+        "rate": 250.0
+      },
+      {
+        "a": "579",
+        "b": "573",
+        "n": 8,
+        "picks": 3,
+        "origin": "Niittymaa",
+        "destination": "Urheilupuisto (M)",
+        "seconds": 190.5,
+        "meters": 523.0,
+        "rate": 375.0
+      },
+      {
+        "a": "012",
+        "b": "016",
+        "n": 7,
+        "picks": 3,
+        "origin": "Kanavaranta",
+        "destination": "Liisanpuistikko",
+        "seconds": 200.0,
+        "meters": 694.0,
+        "rate": 428.57142857142856
+      },
+      {
+        "a": "016",
+        "b": "012",
+        "n": 7,
+        "picks": 2,
+        "origin": "Liisanpuistikko",
+        "destination": "Kanavaranta",
+        "seconds": 277.0,
+        "meters": 696.0,
+        "rate": 285.7142857142857
+      },
+      {
+        "a": "016",
+        "b": "121",
+        "n": 7,
+        "picks": 1,
+        "origin": "Liisanpuistikko",
+        "destination": "Vilhonvuorenkatu",
+        "seconds": 432.0,
+        "meters": 1670.0,
+        "rate": 142.85714285714286
+      },
+      {
+        "a": "017",
+        "b": "041",
+        "n": 7,
+        "picks": 0,
+        "origin": "Varsapuistikko",
+        "destination": "Ympyrätalo",
+        "seconds": 460.0,
+        "meters": 1173.0,
+        "rate": 0.0
+      },
+      {
+        "a": "019",
+        "b": "041",
+        "n": 7,
+        "picks": 0,
+        "origin": "Rautatientori / itä",
+        "destination": "Ympyrätalo",
+        "seconds": 510.0,
+        "meters": 1662.0,
+        "rate": 0.0
+      },
+      {
+        "a": "021",
+        "b": "063",
+        "n": 7,
+        "picks": 1,
+        "origin": "Töölönlahdenkatu",
+        "destination": "Jätkäsaarenlaituri",
+        "seconds": 450.0,
+        "meters": 1856.0,
+        "rate": 142.85714285714286
+      },
+      {
+        "a": "029",
+        "b": "021",
+        "n": 7,
+        "picks": 1,
+        "origin": "Baana",
+        "destination": "Töölönlahdenkatu",
+        "seconds": 377.0,
+        "meters": 1523.0,
+        "rate": 142.85714285714286
+      },
+      {
+        "a": "030",
+        "b": "201",
+        "n": 7,
+        "picks": 0,
+        "origin": "Itämerentori",
+        "destination": "Länsisatamankuja",
+        "seconds": 344.0,
+        "meters": 992.0,
+        "rate": 0.0
+      },
+      {
+        "a": "036",
+        "b": "022",
+        "n": 7,
+        "picks": 0,
+        "origin": "Apollonkatu",
+        "destination": "Rautatientori / länsi",
+        "seconds": 445.0,
+        "meters": 1396.0,
+        "rate": 0.0
+      },
+      {
+        "a": "042",
+        "b": "012",
+        "n": 7,
+        "picks": 1,
+        "origin": "Haapaniemenkatu",
+        "destination": "Kanavaranta",
+        "seconds": 533.0,
+        "meters": 1737.0,
+        "rate": 142.85714285714286
+      },
+      {
+        "a": "050",
+        "b": "054",
+        "n": 7,
+        "picks": 2,
+        "origin": "Melkonkuja",
+        "destination": "Gyldenintie",
+        "seconds": 335.0,
+        "meters": 1472.0,
+        "rate": 285.7142857142857
+      },
+      {
+        "a": "051",
+        "b": "054",
+        "n": 7,
+        "picks": 2,
+        "origin": "Itälahdenkatu",
+        "destination": "Gyldenintie",
+        "seconds": 315.0,
+        "meters": 1159.0,
+        "rate": 285.7142857142857
+      },
+      {
+        "a": "054",
+        "b": "051",
+        "n": 7,
+        "picks": 1,
+        "origin": "Gyldenintie",
+        "destination": "Itälahdenkatu",
+        "seconds": 530.0,
+        "meters": 1265.0,
+        "rate": 142.85714285714286
+      },
+      {
+        "a": "054",
+        "b": "052",
+        "n": 7,
+        "picks": 0,
+        "origin": "Gyldenintie",
+        "destination": "Heikkilänaukio",
+        "seconds": 240.0,
+        "meters": 818.0,
+        "rate": 0.0
+      },
+      {
+        "a": "067",
+        "b": "030",
+        "n": 7,
+        "picks": 0,
+        "origin": "Perämiehenkatu",
+        "destination": "Itämerentori",
+        "seconds": 471.0,
+        "meters": 1382.0,
+        "rate": 0.0
+      },
+      {
+        "a": "071",
+        "b": "071",
+        "n": 7,
+        "picks": 0,
+        "origin": "Hietaniemenkatu",
+        "destination": "Hietaniemenkatu",
+        "seconds": 1147.0,
+        "meters": 1584.0,
+        "rate": 0.0
+      },
+      {
+        "a": "113",
+        "b": "115",
+        "n": 7,
+        "picks": 1,
+        "origin": "Pasilan asema",
+        "destination": "Venttiilikuja",
+        "seconds": 344.0,
+        "meters": 796.0,
+        "rate": 142.85714285714286
+      }
+    ],
+    "route_count": 7777,
+    "stations": 458,
+    "same": 529,
+    "median_seconds": 684.5,
+    "median_meters": 2046.0,
+    "total_meters": 31861339.0,
+    "median_speed": 11.485412228291338,
+    "patterns": [
+      {
+        "id": 1,
+        "name": "周中傍晚中程",
+        "n": 4361,
+        "picks": 414,
+        "per1000": 94.93235496445769,
+        "peak": 16,
+        "hours": [
+          52,
+          32,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          174,
+          462,
+          719,
+          673,
+          589,
+          497,
+          499,
+          340,
+          224,
+          93
+        ],
+        "same": 0.030038981884888787,
+        "weekend": 0.0,
+        "seconds": 825.0,
+        "meters": 2497.0,
+        "speed": 11.589130434782609
+      },
+      {
+        "id": 0,
+        "name": "周末傍晚中程",
+        "n": 2656,
+        "picks": 337,
+        "per1000": 126.88253012048193,
+        "peak": 16,
+        "hours": [
+          95,
+          72,
+          44,
+          21,
+          18,
+          14,
+          4,
+          5,
+          6,
+          22,
+          29,
+          94,
+          148,
+          211,
+          223,
+          217,
+          251,
+          241,
+          220,
+          201,
+          166,
+          136,
+          119,
+          99
+        ],
+        "same": 0.038403614457831324,
+        "weekend": 1.0,
+        "seconds": 726.0,
+        "meters": 2121.0,
+        "speed": 11.081595170454545
+      },
+      {
+        "id": 2,
+        "name": "周中午后短程",
+        "n": 2394,
+        "picks": 432,
+        "per1000": 180.45112781954887,
+        "peak": 8,
+        "hours": [
+          17,
+          8,
+          15,
+          9,
+          8,
+          17,
+          36,
+          154,
+          248,
+          172,
+          124,
+          164,
+          206,
+          199,
+          201,
+          184,
+          189,
+          151,
+          104,
+          59,
+          45,
+          41,
+          23,
+          20
+        ],
+        "same": 0.07226399331662489,
+        "weekend": 0.10025062656641603,
+        "seconds": 272.5,
+        "meters": 827.0,
+        "speed": 11.183564321250888
+      },
+      {
+        "id": 3,
+        "name": "周中上午长程",
+        "n": 2319,
+        "picks": 367,
+        "per1000": 158.25786977145322,
+        "peak": 8,
+        "hours": [
+          1,
+          1,
+          8,
+          20,
+          13,
+          22,
+          84,
+          282,
+          416,
+          313,
+          261,
+          269,
+          279,
+          231,
+          110,
+          8,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "same": 0.05304010349288486,
+        "weekend": 0.12677878395860284,
+        "seconds": 994.0,
+        "meters": 3042.0,
+        "speed": 12.023529411764706
+      }
+    ],
+    "original_patterns": [
+      {
+        "id": 1,
+        "name": "周中傍晚中程",
+        "n": 4361,
+        "picks": 425,
+        "per1000": 97.45471222196744,
+        "peak": 16,
+        "hours": [
+          52,
+          32,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          174,
+          462,
+          719,
+          673,
+          589,
+          497,
+          499,
+          340,
+          224,
+          93
+        ],
+        "same": 0.030038981884888787,
+        "weekend": 0.0,
+        "seconds": 825.0,
+        "meters": 2497.0,
+        "speed": 11.589130434782609
+      },
+      {
+        "id": 0,
+        "name": "周末傍晚中程",
+        "n": 2656,
+        "picks": 317,
+        "per1000": 119.35240963855422,
+        "peak": 16,
+        "hours": [
+          95,
+          72,
+          44,
+          21,
+          18,
+          14,
+          4,
+          5,
+          6,
+          22,
+          29,
+          94,
+          148,
+          211,
+          223,
+          217,
+          251,
+          241,
+          220,
+          201,
+          166,
+          136,
+          119,
+          99
+        ],
+        "same": 0.038403614457831324,
+        "weekend": 1.0,
+        "seconds": 726.0,
+        "meters": 2121.0,
+        "speed": 11.081595170454545
+      },
+      {
+        "id": 2,
+        "name": "周中午后短程",
+        "n": 2394,
+        "picks": 414,
+        "per1000": 172.93233082706766,
+        "peak": 8,
+        "hours": [
+          17,
+          8,
+          15,
+          9,
+          8,
+          17,
+          36,
+          154,
+          248,
+          172,
+          124,
+          164,
+          206,
+          199,
+          201,
+          184,
+          189,
+          151,
+          104,
+          59,
+          45,
+          41,
+          23,
+          20
+        ],
+        "same": 0.07226399331662489,
+        "weekend": 0.10025062656641603,
+        "seconds": 272.5,
+        "meters": 827.0,
+        "speed": 11.183564321250888
+      },
+      {
+        "id": 3,
+        "name": "周中上午长程",
+        "n": 2319,
+        "picks": 394,
+        "per1000": 169.90081931867184,
+        "peak": 8,
+        "hours": [
+          1,
+          1,
+          8,
+          20,
+          13,
+          22,
+          84,
+          282,
+          416,
+          313,
+          261,
+          269,
+          279,
+          231,
+          110,
+          8,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "same": 0.05304010349288486,
+        "weekend": 0.12677878395860284,
+        "seconds": 994.0,
+        "meters": 3042.0,
+        "speed": 12.023529411764706
+      }
+    ],
+    "reasons": {
+      "无单项极端偏离": 613,
+      "同类时长偏长": 543,
+      "同类时长偏短": 278,
+      "同类均速偏高": 77,
+      "同类均速偏低": 39
+    }
+  },
+  "times": {
+    "iqr": 0.0012594999998327694,
+    "base": 0.20332059999964258,
+    "context": 0.23053110000000743,
+    "no_od": 0.22642739999992045,
+    "no_slot": 0.22878599999967264,
+    "no_same": 0.23457989999951678,
+    "elapsed": 0.2528679999995802,
+    "clustering": 0.3497535999995307
+  },
+  "spatial": {
+    "source": {
+      "provider": "Helsinki Region Transport (HSL)",
+      "item": "726277c507ef4914b0aec3cbcfcbfafc",
+      "item_modified": "2021-04-23",
+      "retrieved": "2026-12-27",
+      "url": "https://opendata.arcgis.com/datasets/726277c507ef4914b0aec3cbcfcbfafc_0.csv",
+      "catalog": "https://avoindata.suomi.fi/data/api/3/action/package_show?id=hsl-n-kaupunkipyoraasemat",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "size": 75944,
+      "sha256": "3ce4f8db140d1132fb73a08da33b12f7e6740d231b4515792ca858df3ea48e1f"
+    },
+    "nodes": [
+      [
+        "501",
+        "Hanasaari",
+        24.840319,
+        60.16582,
+        11
+      ],
+      [
+        "503",
+        "Keilalahti",
+        24.827467,
+        60.171524,
+        21
+      ],
+      [
+        "505",
+        "Westendinasema",
+        24.805758,
+        60.168266,
+        17
+      ],
+      [
+        "507",
+        "Golfpolku",
+        24.796136,
+        60.168143,
+        2
+      ],
+      [
+        "509",
+        "Revontulentie",
+        24.802938,
+        60.171551,
+        13
+      ],
+      [
+        "511",
+        "Sateentie",
+        24.810688,
+        60.173424,
+        17
+      ],
+      [
+        "513",
+        "Hakalehto",
+        24.79139,
+        60.173567,
+        26
+      ],
+      [
+        "515",
+        "Oravannahkatori",
+        24.792559,
+        60.175769,
+        14
+      ],
+      [
+        "517",
+        "Länsituuli",
+        24.802049,
+        60.175358,
+        65
+      ],
+      [
+        "518",
+        "Tuulimäki",
+        24.806051,
+        60.174144,
+        11
+      ],
+      [
+        "519",
+        "Tapionaukio",
+        24.805825,
+        60.176168,
+        72
+      ],
+      [
+        "523",
+        "Ahertajantie",
+        24.797984,
+        60.17875,
+        16
+      ],
+      [
+        "525",
+        "Mäntyviita",
+        24.810974,
+        60.178702,
+        27
+      ],
+      [
+        "527",
+        "Otsolahti",
+        24.817423,
+        60.178655,
+        32
+      ],
+      [
+        "529",
+        "Keilaniemi (M)",
+        24.82895,
+        60.175233,
+        52
+      ],
+      [
+        "531",
+        "Keilaranta",
+        24.835132,
+        60.178762,
+        20
+      ],
+      [
+        "532",
+        "Betonimies",
+        24.831804,
+        60.180027,
+        18
+      ],
+      [
+        "533",
+        "Tekniikantie",
+        24.824747,
+        60.180806,
+        11
+      ],
+      [
+        "537",
+        "Innopoli",
+        24.81422,
+        60.185096,
+        13
+      ],
+      [
+        "538",
+        "Hagalundinpuisto",
+        24.817403,
+        60.18363,
+        4
+      ],
+      [
+        "543",
+        "Otaranta",
+        24.837133,
+        60.18483,
+        38
+      ],
+      [
+        "545",
+        "Sähkömies",
+        24.829985,
+        60.188499,
+        39
+      ],
+      [
+        "547",
+        "Jämeräntaival",
+        24.835033,
+        60.188118,
+        37
+      ],
+      [
+        "549",
+        "Maarinranta",
+        24.810193,
+        60.187529,
+        53
+      ],
+      [
+        "551",
+        "Tietäjä",
+        24.807083,
+        60.189143,
+        12
+      ],
+      [
+        "553",
+        "Metsänneidonpolku",
+        24.806152,
+        60.186731,
+        16
+      ],
+      [
+        "555",
+        "Kalevalantie",
+        24.804022,
+        60.184765,
+        14
+      ],
+      [
+        "557",
+        "Louhentori",
+        24.796959,
+        60.18715,
+        13
+      ],
+      [
+        "559",
+        "Pohjankulma",
+        24.794014,
+        60.18288,
+        22
+      ],
+      [
+        "561",
+        "Koivu-Mankkaa",
+        24.78576,
+        60.182976,
+        13
+      ],
+      [
+        "563",
+        "Mankkaanlaaksontie",
+        24.780478,
+        60.188706,
+        7
+      ],
+      [
+        "565",
+        "Mankkaanaukio",
+        24.769021,
+        60.194599,
+        7
+      ],
+      [
+        "571",
+        "Tapiolan urheilupuisto",
+        24.784654,
+        60.177749,
+        15
+      ],
+      [
+        "573",
+        "Urheilupuisto (M)",
+        24.779428,
+        60.17465,
+        79
+      ],
+      [
+        "575",
+        "Tontunmäentie",
+        24.769667,
+        60.176107,
+        11
+      ],
+      [
+        "577",
+        "Olarinluoma",
+        24.760606,
+        60.180848,
+        7
+      ],
+      [
+        "579",
+        "Niittymaa",
+        24.775913,
+        60.171127,
+        46
+      ],
+      [
+        "581",
+        "Niittykumpu (M)",
+        24.763184,
+        60.170758,
+        69
+      ],
+      [
+        "585",
+        "Haukilahdenaukio",
+        24.775882,
+        60.162396,
+        20
+      ],
+      [
+        "587",
+        "Hauenkallio",
+        24.767831,
+        60.162477,
+        9
+      ],
+      [
+        "589",
+        "Haukilahdenranta",
+        24.769864,
+        60.158048,
+        13
+      ],
+      [
+        "591",
+        "Mellstenintie",
+        24.773993,
+        60.154941,
+        30
+      ],
+      [
+        "593",
+        "Toppelundintie",
+        24.782477,
+        60.15914,
+        7
+      ],
+      [
+        "595",
+        "Westendintie",
+        24.791754,
+        60.158194,
+        8
+      ],
+      [
+        "596",
+        "Toppelundinportti",
+        24.784863,
+        60.162447,
+        8
+      ],
+      [
+        "597",
+        "Linnakepolku",
+        24.790132,
+        60.1637,
+        8
+      ],
+      [
+        "601",
+        "Nokkala",
+        24.754344,
+        60.147974,
+        8
+      ],
+      [
+        "603",
+        "Matinlahdenranta",
+        24.754196,
+        60.151041,
+        10
+      ],
+      [
+        "607",
+        "Nuottaniementie",
+        24.741546,
+        60.147921,
+        12
+      ],
+      [
+        "609",
+        "Sepetlahdentie",
+        24.741234,
+        60.152343,
+        7
+      ],
+      [
+        "611",
+        "Matinkartanontie",
+        24.752489,
+        60.156258,
+        33
+      ],
+      [
+        "613",
+        "Matinkyläntie",
+        24.744978,
+        60.155689,
+        23
+      ],
+      [
+        "615",
+        "Tiistiläntie",
+        24.737664,
+        60.156755,
+        2
+      ],
+      [
+        "617",
+        "Tiistinkallio",
+        24.729112,
+        60.153737,
+        12
+      ],
+      [
+        "619",
+        "Etuniementie",
+        24.724835,
+        60.160645,
+        8
+      ],
+      [
+        "621",
+        "Hauenkalliontie",
+        24.756272,
+        60.161138,
+        19
+      ],
+      [
+        "623",
+        "Nelikkotie",
+        24.74663,
+        60.161588,
+        5
+      ],
+      [
+        "625",
+        "Suomenlahdentie",
+        24.741294,
+        60.160015,
+        59
+      ],
+      [
+        "627",
+        "Piispansilta",
+        24.738416,
+        60.162403,
+        41
+      ],
+      [
+        "629",
+        "Piispanportti",
+        24.732688,
+        60.165603,
+        9
+      ],
+      [
+        "631",
+        "Friisilänaukio",
+        24.721367,
+        60.162842,
+        7
+      ],
+      [
+        "633",
+        "Avaruuskatu",
+        24.724908,
+        60.168971,
+        7
+      ],
+      [
+        "635",
+        "Kuunkatu",
+        24.726025,
+        60.172673,
+        7
+      ],
+      [
+        "637",
+        "Ruomelantie",
+        24.729314,
+        60.174524,
+        3
+      ],
+      [
+        "639",
+        "Itäportti",
+        24.738122,
+        60.174914,
+        2
+      ],
+      [
+        "641",
+        "Komeetankatu",
+        24.735969,
+        60.167216,
+        16
+      ],
+      [
+        "643",
+        "Auringonkatu",
+        24.731472,
+        60.171548,
+        11
+      ],
+      [
+        "645",
+        "Piispankallio",
+        24.743532,
+        60.168441,
+        8
+      ],
+      [
+        "647",
+        "Lystimäki",
+        24.745666,
+        60.172814,
+        2
+      ],
+      [
+        "649",
+        "Lystimäensilta",
+        24.752442,
+        60.17471,
+        8
+      ],
+      [
+        "651",
+        "Suurpellonaukio",
+        24.744131,
+        60.184596,
+        12
+      ],
+      [
+        "653",
+        "Lukutori",
+        24.742571,
+        60.187052,
+        9
+      ],
+      [
+        "701",
+        "Gallen-Kallelan tie",
+        24.840699,
+        60.206142,
+        11
+      ],
+      [
+        "703",
+        "Elfvik",
+        24.8231,
+        60.203852,
+        5
+      ],
+      [
+        "705",
+        "Laajalahden keskus",
+        24.80493,
+        60.203892,
+        9
+      ],
+      [
+        "707",
+        "Majurinkulma",
+        24.824954,
+        60.210735,
+        43
+      ],
+      [
+        "713",
+        "Upseerinkatu",
+        24.819396,
+        60.216067,
+        6
+      ],
+      [
+        "715",
+        "Komentajankatu",
+        24.821932,
+        60.216222,
+        23
+      ],
+      [
+        "719",
+        "Säteri",
+        24.811572,
+        60.213443,
+        19
+      ],
+      [
+        "723",
+        "Säterinniitty",
+        24.800486,
+        60.214666,
+        8
+      ],
+      [
+        "725",
+        "Rummunlyöjänkatu",
+        24.806279,
+        60.217261,
+        14
+      ],
+      [
+        "727",
+        "Ratsutori",
+        24.812419,
+        60.217311,
+        15
+      ],
+      [
+        "729",
+        "Leppävaaranaukio",
+        24.813885,
+        60.218869,
+        52
+      ],
+      [
+        "731",
+        "Leppävaarankäytävä",
+        24.813437,
+        60.220254,
+        59
+      ],
+      [
+        "733",
+        "Läkkitori",
+        24.813109,
+        60.221019,
+        26
+      ],
+      [
+        "737",
+        "Muurarinkuja",
+        24.812271,
+        60.223769,
+        17
+      ],
+      [
+        "739",
+        "Postipuun koulu",
+        24.826396,
+        60.223827,
+        9
+      ],
+      [
+        "741",
+        "Gransinmäki",
+        24.804898,
+        60.222154,
+        3
+      ],
+      [
+        "745",
+        "Leppävaaran urheilupuisto",
+        24.800971,
+        60.224943,
+        23
+      ],
+      [
+        "747",
+        "Leppävaaran uimahalli",
+        24.804735,
+        60.226379,
+        14
+      ],
+      [
+        "749",
+        "Vallikatu",
+        24.813871,
+        60.228463,
+        8
+      ],
+      [
+        "751",
+        "Vallipolku",
+        24.819614,
+        60.227827,
+        13
+      ],
+      [
+        "753",
+        "Linnuntie",
+        24.813954,
+        60.234401,
+        10
+      ],
+      [
+        "755",
+        "Kutsuntatie",
+        24.824561,
+        60.230453,
+        3
+      ],
+      [
+        "757",
+        "Painiitty",
+        24.831397,
+        60.235089,
+        11
+      ],
+      [
+        "761",
+        "Mäkkylän asema",
+        24.83939,
+        60.220467,
+        6
+      ],
+      [
+        "763",
+        "Kalkkipellonmäki",
+        24.833536,
+        60.220551,
+        10
+      ],
+      [
+        "767",
+        "Ruutikatu",
+        24.820635,
+        60.223377,
+        8
+      ],
+      [
+        "900",
+        "Orionintie",
+        24.771826,
+        60.180118,
+        12
+      ],
+      [
+        "902",
+        "Derby Business Park",
+        24.835356,
+        60.209017,
+        2
+      ],
+      [
+        "001",
+        "Kaivopuisto",
+        24.950211,
+        60.15537,
+        147
+      ],
+      [
+        "002",
+        "Laivasillankatu",
+        24.95651,
+        60.160989,
+        55
+      ],
+      [
+        "003",
+        "Kapteeninpuistikko",
+        24.945018,
+        60.158177,
+        95
+      ],
+      [
+        "004",
+        "Viiskulma",
+        24.941776,
+        60.160986,
+        87
+      ],
+      [
+        "005",
+        "Sepänkatu",
+        24.936285,
+        60.157948,
+        104
+      ],
+      [
+        "006",
+        "Hietalahdentori",
+        24.929648,
+        60.162228,
+        203
+      ],
+      [
+        "007",
+        "Designmuseo",
+        24.94596,
+        60.163103,
+        90
+      ],
+      [
+        "008",
+        "Vanha kirkkopuisto",
+        24.939115,
+        60.165354,
+        168
+      ],
+      [
+        "009",
+        "Erottajan aukio",
+        24.944189,
+        60.166895,
+        176
+      ],
+      [
+        "010",
+        "Kasarmitori",
+        24.949473,
+        60.165017,
+        70
+      ],
+      [
+        "011",
+        "Unioninkatu",
+        24.951023,
+        60.167457,
+        158
+      ],
+      [
+        "012",
+        "Kanavaranta",
+        24.958492,
+        60.168496,
+        270
+      ],
+      [
+        "013",
+        "Merisotilaantori",
+        24.975528,
+        60.167919,
+        54
+      ],
+      [
+        "014",
+        "Senaatintori",
+        24.952641,
+        60.169128,
+        79
+      ],
+      [
+        "015",
+        "Ritarikatu",
+        24.955522,
+        60.171091,
+        121
+      ],
+      [
+        "016",
+        "Liisanpuistikko",
+        24.961375,
+        60.174182,
+        211
+      ],
+      [
+        "017",
+        "Varsapuistikko",
+        24.949497,
+        60.173091,
+        180
+      ],
+      [
+        "018",
+        "Porthania",
+        24.949308,
+        60.169657,
+        164
+      ],
+      [
+        "019",
+        "Rautatientori / itä",
+        24.942527,
+        60.170824,
+        134
+      ],
+      [
+        "020",
+        "Kaisaniemenpuisto",
+        24.943356,
+        60.173235,
+        195
+      ],
+      [
+        "021",
+        "Töölönlahdenkatu",
+        24.939308,
+        60.172191,
+        326
+      ],
+      [
+        "022",
+        "Rautatientori / länsi",
+        24.93976,
+        60.170606,
+        269
+      ],
+      [
+        "023",
+        "Kiasma",
+        24.937428,
+        60.171258,
+        39
+      ],
+      [
+        "024",
+        "Mannerheimintie",
+        24.939419,
+        60.169072,
+        119
+      ],
+      [
+        "025",
+        "Narinkka",
+        24.934607,
+        60.170042,
+        187
+      ],
+      [
+        "026",
+        "Kamppi (M)",
+        24.930537,
+        60.168609,
+        171
+      ],
+      [
+        "027",
+        "Eerikinkatu",
+        24.936642,
+        60.167706,
+        56
+      ],
+      [
+        "028",
+        "Lastenlehto",
+        24.927036,
+        60.165799,
+        63
+      ],
+      [
+        "029",
+        "Baana",
+        24.922571,
+        60.164117,
+        148
+      ],
+      [
+        "030",
+        "Itämerentori",
+        24.914516,
+        60.163531,
+        445
+      ],
+      [
+        "031",
+        "Marian sairaala",
+        24.922742,
+        60.168323,
+        116
+      ],
+      [
+        "032",
+        "Eläinmuseo",
+        24.931898,
+        60.171359,
+        81
+      ],
+      [
+        "033",
+        "Kauppakorkeakoulu",
+        24.92384,
+        60.171203,
+        81
+      ],
+      [
+        "034",
+        "Kansallismuseo",
+        24.932898,
+        60.173957,
+        61
+      ],
+      [
+        "035",
+        "Cygnaeuksenkatu",
+        24.928269,
+        60.174101,
+        68
+      ],
+      [
+        "036",
+        "Apollonkatu",
+        24.922463,
+        60.176093,
+        207
+      ],
+      [
+        "037",
+        "Töölönkatu",
+        24.928353,
+        60.177535,
+        152
+      ],
+      [
+        "038",
+        "Töölöntori",
+        24.92497,
+        60.179101,
+        109
+      ],
+      [
+        "039",
+        "Ooppera",
+        24.926687,
+        60.182553,
+        108
+      ],
+      [
+        "040",
+        "Hakaniemi (M)",
+        24.952258,
+        60.178082,
+        234
+      ],
+      [
+        "041",
+        "Ympyrätalo",
+        24.9494,
+        60.180863,
+        266
+      ],
+      [
+        "042",
+        "Haapaniemenkatu",
+        24.955195,
+        60.18316,
+        208
+      ],
+      [
+        "043",
+        "Karhupuisto",
+        24.952676,
+        60.184283,
+        102
+      ],
+      [
+        "044",
+        "Sörnäinen (M)",
+        24.960554,
+        60.187713,
+        223
+      ],
+      [
+        "045",
+        "Brahen kenttä",
+        24.950813,
+        60.18679,
+        127
+      ],
+      [
+        "046",
+        "Diakoniapuisto",
+        24.943541,
+        60.186904,
+        60
+      ],
+      [
+        "047",
+        "Vanha Kauppahalli",
+        24.953569,
+        60.165283,
+        48
+      ],
+      [
+        "048",
+        "Mastokatu",
+        24.967467,
+        60.164746,
+        65
+      ],
+      [
+        "049",
+        "Annankatu",
+        24.941738,
+        60.163475,
+        119
+      ],
+      [
+        "050",
+        "Melkonkuja",
+        24.886109,
+        60.149813,
+        52
+      ],
+      [
+        "051",
+        "Itälahdenkatu",
+        24.88125,
+        60.15066,
+        66
+      ],
+      [
+        "052",
+        "Heikkilänaukio",
+        24.879316,
+        60.154076,
+        64
+      ],
+      [
+        "053",
+        "Heikkiläntie",
+        24.885065,
+        60.156817,
+        62
+      ],
+      [
+        "054",
+        "Gyldenintie",
+        24.876666,
+        60.158384,
+        103
+      ],
+      [
+        "055",
+        "Puistokaari",
+        24.86202,
+        60.157875,
+        27
+      ],
+      [
+        "056",
+        "Luoteisväylä",
+        24.860312,
+        60.165359,
+        28
+      ],
+      [
+        "057",
+        "Lauttasaaren ostoskeskus",
+        24.88281,
+        60.160415,
+        99
+      ],
+      [
+        "058",
+        "Lauttasaarensilta",
+        24.889915,
+        60.161186,
+        89
+      ],
+      [
+        "059",
+        "Salmisaarenranta",
+        24.900933,
+        60.164784,
+        98
+      ],
+      [
+        "060",
+        "Kaapelitehdas",
+        24.902797,
+        60.161253,
+        52
+      ],
+      [
+        "061",
+        "Länsisatamankatu",
+        24.909692,
+        60.158928,
+        63
+      ],
+      [
+        "062",
+        "Välimerenkatu",
+        24.916241,
+        60.159296,
+        129
+      ],
+      [
+        "063",
+        "Jätkäsaarenlaituri",
+        24.92149,
+        60.161931,
+        143
+      ],
+      [
+        "064",
+        "Tyynenmerenkatu",
+        24.920344,
+        60.156808,
+        79
+      ],
+      [
+        "065",
+        "Hernesaarenranta",
+        24.931198,
+        60.153514,
+        71
+      ],
+      [
+        "066",
+        "Ehrenströmintie",
+        24.959212,
+        60.155218,
+        52
+      ],
+      [
+        "067",
+        "Perämiehenkatu",
+        24.934066,
+        60.160088,
+        164
+      ],
+      [
+        "068",
+        "Albertinkatu",
+        24.936805,
+        60.161857,
+        104
+      ],
+      [
+        "069",
+        "Kalevankatu",
+        24.931422,
+        60.16568,
+        112
+      ],
+      [
+        "070",
+        "Sammonpuistikko",
+        24.922411,
+        60.173147,
+        94
+      ],
+      [
+        "071",
+        "Hietaniemenkatu",
+        24.90767,
+        60.173333,
+        117
+      ],
+      [
+        "072",
+        "Eteläinen Hesperiankatu",
+        24.915526,
+        60.175593,
+        95
+      ],
+      [
+        "073",
+        "Kesäkatu",
+        24.91325,
+        60.179297,
+        54
+      ],
+      [
+        "074",
+        "Rajasaarentie",
+        24.911058,
+        60.183126,
+        70
+      ],
+      [
+        "075",
+        "Korjaamo",
+        24.919884,
+        60.183864,
+        161
+      ],
+      [
+        "076",
+        "Olympiastadion",
+        24.924961,
+        60.184494,
+        183
+      ],
+      [
+        "077",
+        "Nordenskiöldinaukio",
+        24.917292,
+        60.185246,
+        85
+      ],
+      [
+        "078",
+        "Messeniuksenkatu",
+        24.91801,
+        60.187835,
+        91
+      ],
+      [
+        "079",
+        "Uimastadion",
+        24.929213,
+        60.189252,
+        126
+      ],
+      [
+        "080",
+        "Jäähalli",
+        24.920497,
+        60.189323,
+        74
+      ],
+      [
+        "081",
+        "Stenbäckinkatu",
+        24.912372,
+        60.188309,
+        48
+      ],
+      [
+        "082",
+        "Töölöntulli",
+        24.912893,
+        60.190923,
+        148
+      ],
+      [
+        "083",
+        "Meilahden sairaala",
+        24.908335,
+        60.190219,
+        98
+      ],
+      [
+        "084",
+        "Paciuksenkatu",
+        24.899926,
+        60.191206,
+        74
+      ],
+      [
+        "085",
+        "Jalavatie",
+        24.905789,
+        60.193447,
+        46
+      ],
+      [
+        "086",
+        "Kuusitie",
+        24.9019,
+        60.195245,
+        88
+      ],
+      [
+        "087",
+        "Kustaankatu",
+        24.95599,
+        60.188207,
+        55
+      ],
+      [
+        "088",
+        "Kiskontie",
+        24.901235,
+        60.199012,
+        40
+      ],
+      [
+        "089",
+        "Tilkanvierto",
+        24.899251,
+        60.197575,
+        108
+      ],
+      [
+        "090",
+        "Paciuksenkaari",
+        24.891118,
+        60.194447,
+        50
+      ],
+      [
+        "091",
+        "Seurasaari",
+        24.884764,
+        60.188435,
+        93
+      ],
+      [
+        "092",
+        "Saunalahdentie",
+        24.879165,
+        60.192667,
+        19
+      ],
+      [
+        "093",
+        "Torpanranta",
+        24.871396,
+        60.194836,
+        26
+      ],
+      [
+        "094",
+        "Laajalahden aukio",
+        24.876301,
+        60.197871,
+        74
+      ],
+      [
+        "095",
+        "Munkkiniemen aukio",
+        24.884019,
+        60.196724,
+        91
+      ],
+      [
+        "096",
+        "Huopalahdentie",
+        24.883576,
+        60.199733,
+        67
+      ],
+      [
+        "098",
+        "Ulvilantie",
+        24.870878,
+        60.203869,
+        18
+      ],
+      [
+        "099",
+        "Muusantori",
+        24.855954,
+        60.207119,
+        22
+      ],
+      [
+        "100",
+        "Teljäntie",
+        24.868657,
+        60.20969,
+        39
+      ],
+      [
+        "101",
+        "Munkkivuoren ostoskeskus",
+        24.879807,
+        60.205983,
+        69
+      ],
+      [
+        "104",
+        "Kriikunakuja",
+        24.891682,
+        60.205678,
+        24
+      ],
+      [
+        "105",
+        "Tilkantori",
+        24.893366,
+        60.202783,
+        54
+      ],
+      [
+        "106",
+        "Korppaanmäentie",
+        24.89893,
+        60.203473,
+        20
+      ],
+      [
+        "107",
+        "Tenholantie",
+        24.905437,
+        60.202377,
+        48
+      ],
+      [
+        "108",
+        "Radiokatu",
+        24.918218,
+        60.205006,
+        15
+      ],
+      [
+        "109",
+        "Hertanmäenkatu",
+        24.922331,
+        60.202694,
+        43
+      ],
+      [
+        "110",
+        "Maistraatintori",
+        24.924873,
+        60.199151,
+        69
+      ],
+      [
+        "111",
+        "Esterinportti",
+        24.926781,
+        60.197572,
+        101
+      ],
+      [
+        "112",
+        "Rautatieläisenkatu",
+        24.933272,
+        60.201438,
+        73
+      ],
+      [
+        "113",
+        "Pasilan asema",
+        24.932799,
+        60.198211,
+        305
+      ],
+      [
+        "114",
+        "Ratapihantie",
+        24.936633,
+        60.196421,
+        27
+      ],
+      [
+        "115",
+        "Venttiilikuja",
+        24.941523,
+        60.194192,
+        85
+      ],
+      [
+        "116",
+        "Linnanmäki",
+        24.940159,
+        60.191141,
+        106
+      ],
+      [
+        "117",
+        "Brahen puistikko",
+        24.948126,
+        60.189666,
+        112
+      ],
+      [
+        "118",
+        "Fleminginkatu",
+        24.952207,
+        60.189525,
+        112
+      ],
+      [
+        "119",
+        "Gebhardinaukio",
+        24.955077,
+        60.19118,
+        71
+      ],
+      [
+        "120",
+        "Mäkelänkatu",
+        24.96339,
+        60.189636,
+        87
+      ],
+      [
+        "121",
+        "Vilhonvuorenkatu",
+        24.967854,
+        60.186455,
+        188
+      ],
+      [
+        "122",
+        "Lintulahdenkatu",
+        24.962063,
+        60.183681,
+        176
+      ],
+      [
+        "123",
+        "Näkinsilta",
+        24.955445,
+        60.17975,
+        129
+      ],
+      [
+        "124",
+        "Isoisänsilta",
+        24.981793,
+        60.182652,
+        120
+      ],
+      [
+        "125",
+        "Arielinkatu",
+        24.979739,
+        60.185922,
+        260
+      ],
+      [
+        "126",
+        "Kalasatama (M)",
+        24.977154,
+        60.187531,
+        235
+      ],
+      [
+        "127",
+        "Teurastamo",
+        24.971157,
+        60.189695,
+        112
+      ],
+      [
+        "128",
+        "Päijänteentie",
+        24.964224,
+        60.192058,
+        44
+      ],
+      [
+        "129",
+        "Pernajantie",
+        24.957978,
+        60.194228,
+        108
+      ],
+      [
+        "130",
+        "Teollisuuskatu",
+        24.948752,
+        60.193474,
+        67
+      ],
+      [
+        "131",
+        "Elimäenkatu",
+        24.947629,
+        60.19622,
+        59
+      ],
+      [
+        "133",
+        "Paavalinpuisto",
+        24.96144,
+        60.19748,
+        73
+      ],
+      [
+        "134",
+        "Haukilahdenkatu",
+        24.967624,
+        60.198534,
+        85
+      ],
+      [
+        "135",
+        "Velodrominrinne",
+        24.944191,
+        60.201002,
+        52
+      ],
+      [
+        "136",
+        "Sofianlehdonkatu",
+        24.951364,
+        60.203272,
+        45
+      ],
+      [
+        "137",
+        "Arabian kauppakeskus",
+        24.966572,
+        60.20277,
+        138
+      ],
+      [
+        "138",
+        "Arabiankatu",
+        24.977079,
+        60.206492,
+        103
+      ],
+      [
+        "139",
+        "Muotoilijankatu",
+        24.979704,
+        60.20971,
+        41
+      ],
+      [
+        "140",
+        "Verkatehtaanpuisto",
+        24.979749,
+        60.21369,
+        49
+      ],
+      [
+        "141",
+        "Intiankatu",
+        24.967625,
+        60.20784,
+        100
+      ],
+      [
+        "142",
+        "Koskelantie",
+        24.946677,
+        60.20784,
+        76
+      ],
+      [
+        "143",
+        "Kuikkarinne",
+        24.86943,
+        60.157096,
+        74
+      ],
+      [
+        "144",
+        "Käpyläntie",
+        24.958811,
+        60.213904,
+        51
+      ],
+      [
+        "145",
+        "Pohjolankatu",
+        24.943796,
+        60.213421,
+        18
+      ],
+      [
+        "146",
+        "Pohjolanaukio",
+        24.95436,
+        60.217179,
+        38
+      ],
+      [
+        "147",
+        "Käpylän asema",
+        24.94795,
+        60.220803,
+        22
+      ],
+      [
+        "148",
+        "Juhana Herttuan tie",
+        24.966452,
+        60.218525,
+        54
+      ],
+      [
+        "149",
+        "Toinen linja",
+        24.944569,
+        60.183001,
+        77
+      ],
+      [
+        "150",
+        "Töölönlahden puisto",
+        24.935078,
+        60.174858,
+        135
+      ],
+      [
+        "161",
+        "Eteläesplanadi",
+        24.94715,
+        60.1672,
+        120
+      ],
+      [
+        "162",
+        "Leppäsuonaukio",
+        24.926578,
+        60.169585,
+        82
+      ],
+      [
+        "163",
+        "Lehtisaarentie",
+        24.850504,
+        60.181948,
+        36
+      ],
+      [
+        "200",
+        "Länsiterminaali",
+        24.915214,
+        60.150473,
+        25
+      ],
+      [
+        "201",
+        "Länsisatamankuja",
+        24.91209,
+        60.156951,
+        111
+      ],
+      [
+        "202",
+        "Merihaka",
+        24.958529,
+        60.178075,
+        121
+      ],
+      [
+        "203",
+        "Opastinsilta",
+        24.938153,
+        60.199266,
+        57
+      ],
+      [
+        "204",
+        "A.I. Virtasen aukio",
+        24.962079,
+        60.205542,
+        59
+      ],
+      [
+        "205",
+        "Ilmalan asema",
+        24.92222,
+        60.206626,
+        13
+      ],
+      [
+        "206",
+        "Ruskeasuon varikko",
+        24.898668,
+        60.20768,
+        46
+      ],
+      [
+        "207",
+        "Vanha Viertotie",
+        24.88166,
+        60.211075,
+        34
+      ],
+      [
+        "208",
+        "Valimotie",
+        24.876529,
+        60.215969,
+        45
+      ],
+      [
+        "209",
+        "Takomotie",
+        24.871046,
+        60.2179,
+        25
+      ],
+      [
+        "210",
+        "Pajamäki",
+        24.855674,
+        60.218821,
+        24
+      ],
+      [
+        "211",
+        "Haagan tori",
+        24.89893,
+        60.212112,
+        26
+      ],
+      [
+        "212",
+        "Tunnelitie",
+        24.899569,
+        60.216615,
+        61
+      ],
+      [
+        "213",
+        "Huopalahden asema",
+        24.895058,
+        60.218096,
+        40
+      ],
+      [
+        "214",
+        "Valimon asema",
+        24.875844,
+        60.222302,
+        22
+      ],
+      [
+        "215",
+        "Pitäjänmäen asema",
+        24.858629,
+        60.224309,
+        32
+      ],
+      [
+        "216",
+        "Jännetie",
+        24.853571,
+        60.226758,
+        8
+      ],
+      [
+        "217",
+        "Marttila",
+        24.873213,
+        60.22715,
+        4
+      ],
+      [
+        "218",
+        "Pohjois-Haagan asema",
+        24.883081,
+        60.230072,
+        26
+      ],
+      [
+        "219",
+        "Näyttelijäntie",
+        24.887547,
+        60.232864,
+        6
+      ],
+      [
+        "220",
+        "Ida Aalbergin tie",
+        24.895202,
+        60.229533,
+        27
+      ],
+      [
+        "221",
+        "Thalianaukio",
+        24.894796,
+        60.225342,
+        29
+      ],
+      [
+        "222",
+        "Huovitie",
+        24.903287,
+        60.221976,
+        25
+      ],
+      [
+        "223",
+        "Hämeenlinnanväylä",
+        24.902832,
+        60.227451,
+        25
+      ],
+      [
+        "224",
+        "Vesakkotie",
+        24.926615,
+        60.22796,
+        27
+      ],
+      [
+        "225",
+        "Maunula",
+        24.932503,
+        60.230383,
+        30
+      ],
+      [
+        "226",
+        "Lepolantie",
+        24.928605,
+        60.239085,
+        14
+      ],
+      [
+        "227",
+        "Kylävoudintie",
+        24.952561,
+        60.224404,
+        18
+      ],
+      [
+        "228",
+        "Kustaankartano",
+        24.948765,
+        60.230703,
+        13
+      ],
+      [
+        "229",
+        "Käskynhaltijantie",
+        24.957934,
+        60.233232,
+        8
+      ],
+      [
+        "230",
+        "Mäkitorpantie",
+        24.960336,
+        60.22853,
+        35
+      ],
+      [
+        "231",
+        "Siltavoudintie",
+        24.964969,
+        60.233717,
+        10
+      ],
+      [
+        "232",
+        "Oulunkylän asema",
+        24.966719,
+        60.2291,
+        44
+      ],
+      [
+        "233",
+        "Kirkkoherrantie",
+        24.972819,
+        60.22493,
+        23
+      ],
+      [
+        "234",
+        "Otto Brandtin tie",
+        24.978139,
+        60.231784,
+        38
+      ],
+      [
+        "235",
+        "Katariina Saksilaisen katu",
+        24.984421,
+        60.217207,
+        23
+      ],
+      [
+        "236",
+        "Hernepellontie",
+        24.988613,
+        60.224241,
+        26
+      ],
+      [
+        "237",
+        "Aulangontie",
+        24.99858,
+        60.23026,
+        22
+      ],
+      [
+        "238",
+        "Pihlajamäki",
+        25.010314,
+        60.234579,
+        23
+      ],
+      [
+        "239",
+        "Viikin tiedepuisto",
+        25.010048,
+        60.227539,
+        91
+      ],
+      [
+        "240",
+        "Viikin normaalikoulu",
+        25.027594,
+        60.227465,
+        29
+      ],
+      [
+        "241",
+        "Agronominkatu",
+        25.032857,
+        60.234053,
+        22
+      ],
+      [
+        "242",
+        "Von Daehnin katu",
+        25.043618,
+        60.230344,
+        5
+      ],
+      [
+        "243",
+        "Mustikkamaa",
+        24.992105,
+        60.181844,
+        182
+      ],
+      [
+        "244",
+        "Relanderinaukio",
+        25.005808,
+        60.185855,
+        27
+      ],
+      [
+        "245",
+        "Kulosaari (M)",
+        25.006464,
+        60.188929,
+        50
+      ],
+      [
+        "246",
+        "Tupasaarentie",
+        25.015329,
+        60.187887,
+        18
+      ],
+      [
+        "247",
+        "Haakoninlahdenkatu",
+        25.020861,
+        60.168869,
+        11
+      ],
+      [
+        "248",
+        "Gunillantie",
+        25.033012,
+        60.171994,
+        15
+      ],
+      [
+        "249",
+        "Isosaarentie",
+        25.045015,
+        60.175505,
+        2
+      ],
+      [
+        "250",
+        "Reiherintie",
+        25.047496,
+        60.16773,
+        21
+      ],
+      [
+        "251",
+        "Laajasalon ostoskeskus",
+        25.051912,
+        60.180009,
+        44
+      ],
+      [
+        "252",
+        "Humalniementie",
+        25.05306,
+        60.183706,
+        4
+      ],
+      [
+        "253",
+        "Tammisalon aukio",
+        25.06106,
+        60.191664,
+        17
+      ],
+      [
+        "254",
+        "Agnetankuja",
+        25.036501,
+        60.187211,
+        37
+      ],
+      [
+        "255",
+        "Laivalahden puistotie",
+        25.031324,
+        60.187962,
+        59
+      ],
+      [
+        "256",
+        "Herttoniemenranta",
+        25.026107,
+        60.190224,
+        26
+      ],
+      [
+        "257",
+        "Margareetankuja",
+        25.037227,
+        60.191027,
+        25
+      ],
+      [
+        "258",
+        "Abraham Wetterin tie",
+        25.042653,
+        60.192766,
+        32
+      ],
+      [
+        "259",
+        "Petter Wetterin tie",
+        25.031081,
+        60.19315,
+        71
+      ],
+      [
+        "260",
+        "Herttoniemi (M)",
+        25.028907,
+        60.194625,
+        112
+      ],
+      [
+        "261",
+        "Asentajanpuisto",
+        25.042458,
+        60.199153,
+        18
+      ],
+      [
+        "262",
+        "Siilitie (M)",
+        25.04515,
+        60.205941,
+        63
+      ],
+      [
+        "263",
+        "Herttoniemen kirkko",
+        25.032225,
+        60.198472,
+        20
+      ],
+      [
+        "264",
+        "Eränkävijäntori",
+        25.033626,
+        60.20458,
+        29
+      ],
+      [
+        "265",
+        "Siilitie 9",
+        25.037527,
+        60.209453,
+        21
+      ],
+      [
+        "266",
+        "Siilitie 13",
+        25.04384,
+        60.215094,
+        9
+      ],
+      [
+        "267",
+        "Roihupelto",
+        25.055088,
+        60.209367,
+        45
+      ],
+      [
+        "268",
+        "Porolahden koulu",
+        25.053581,
+        60.195523,
+        30
+      ],
+      [
+        "269",
+        "Peukaloisentie",
+        25.058547,
+        60.198708,
+        26
+      ],
+      [
+        "270",
+        "Tulisuontie",
+        25.060076,
+        60.202074,
+        25
+      ],
+      [
+        "271",
+        "Prinsessantie",
+        25.059863,
+        60.206294,
+        21
+      ],
+      [
+        "272",
+        "Marjaniementie",
+        25.076069,
+        60.204325,
+        28
+      ],
+      [
+        "274",
+        "Voikukantie",
+        25.086781,
+        60.209016,
+        56
+      ],
+      [
+        "275",
+        "Itäkeskus (M)",
+        25.075974,
+        60.209619,
+        83
+      ],
+      [
+        "276",
+        "Puotinharju",
+        25.082416,
+        60.212556,
+        26
+      ],
+      [
+        "277",
+        "Marjaniemi",
+        25.086344,
+        60.20362,
+        9
+      ],
+      [
+        "278",
+        "Puotilantie",
+        25.100418,
+        60.209079,
+        17
+      ],
+      [
+        "279",
+        "Puotinkylän kartano",
+        25.10621,
+        60.212537,
+        13
+      ],
+      [
+        "280",
+        "Puotilan ostoskeskus",
+        25.09556,
+        60.212701,
+        39
+      ],
+      [
+        "281",
+        "Puotila (M)",
+        25.091092,
+        60.214824,
+        30
+      ],
+      [
+        "282",
+        "Karhulantie",
+        25.102202,
+        60.218706,
+        16
+      ],
+      [
+        "283",
+        "Alakiventie",
+        25.077282,
+        60.21984,
+        8
+      ],
+      [
+        "284",
+        "Myllypuro (M)",
+        25.07539,
+        60.224088,
+        26
+      ],
+      [
+        "285",
+        "Orpaanporras",
+        25.065418,
+        60.223549,
+        22
+      ],
+      [
+        "286",
+        "Mamsellimyllynkatu",
+        25.059103,
+        60.218246,
+        3
+      ],
+      [
+        "291",
+        "Itäkeskus Metrovarikko",
+        25.065782,
+        60.211461,
+        7
+      ],
+      [
+        "292",
+        "Koskelan varikko",
+        24.969857,
+        60.212587,
+        47
+      ],
+      [
+        "293",
+        "Korkeasaari",
+        24.982527,
+        60.179906,
+        58
+      ],
+      [
+        "294",
+        "Postipuisto",
+        24.933737,
+        60.220301,
+        28
+      ],
+      [
+        "301",
+        "Aurinkotuulenkatu",
+        25.159346,
+        60.202773,
+        24
+      ],
+      [
+        "302",
+        "Sumukuja",
+        25.158409,
+        60.205447,
+        24
+      ],
+      [
+        "303",
+        "Leikosaarentie",
+        25.151546,
+        60.204681,
+        25
+      ],
+      [
+        "304",
+        "Aurinkolahdenaukio",
+        25.150114,
+        60.201136,
+        8
+      ],
+      [
+        "305",
+        "Kalkkihiekantie",
+        25.14304,
+        60.202124,
+        20
+      ],
+      [
+        "306",
+        "Kauppakeskus Columbus",
+        25.145504,
+        60.206372,
+        61
+      ],
+      [
+        "315",
+        "Vuosaaren liikuntapuisto",
+        25.153465,
+        60.212298,
+        15
+      ],
+      [
+        "308",
+        "Mosaiikkitori",
+        25.143853,
+        60.207975,
+        52
+      ],
+      [
+        "309",
+        "Kaivonkatsojanpuisto",
+        25.135999,
+        60.204405,
+        43
+      ],
+      [
+        "310",
+        "Halkaisijantie",
+        25.12791,
+        60.202387,
+        26
+      ],
+      [
+        "311",
+        "Ramsinniementie",
+        25.119906,
+        60.199564,
+        31
+      ],
+      [
+        "312",
+        "Meri-Rastilan tori",
+        25.119422,
+        60.204154,
+        22
+      ],
+      [
+        "313",
+        "Rastila (M)",
+        25.120141,
+        60.205535,
+        36
+      ],
+      [
+        "314",
+        "Lokitie",
+        25.136504,
+        60.209558,
+        22
+      ],
+      [
+        "316",
+        "Punakiventie",
+        25.14675,
+        60.214001,
+        10
+      ],
+      [
+        "317",
+        "Haapasaarentie",
+        25.146787,
+        60.218777,
+        16
+      ],
+      [
+        "318",
+        "Vuosaaren puistopolku",
+        25.141095,
+        60.221321,
+        10
+      ],
+      [
+        "319",
+        "Purjetie",
+        25.133829,
+        60.219648,
+        11
+      ],
+      [
+        "320",
+        "Koukkusaarentie",
+        25.134233,
+        60.213981,
+        11
+      ],
+      [
+        "321",
+        "Vartioharjuntie",
+        25.110914,
+        60.220889,
+        11
+      ],
+      [
+        "322",
+        "Rukatunturintie",
+        25.127597,
+        60.231281,
+        12
+      ],
+      [
+        "323",
+        "Sallatunturintie",
+        25.1183,
+        60.236741,
+        8
+      ],
+      [
+        "325",
+        "Mellunmäki (M)",
+        25.109875,
+        60.238535,
+        37
+      ],
+      [
+        "324",
+        "Sinkilätie",
+        25.11106,
+        60.232961,
+        22
+      ],
+      [
+        "327",
+        "Humikkalankuja",
+        25.090064,
+        60.229825,
+        7
+      ],
+      [
+        "328",
+        "Lallukankuja",
+        25.082971,
+        60.223527,
+        10
+      ],
+      [
+        "329",
+        "Kurkimäki",
+        25.071642,
+        60.22829,
+        7
+      ],
+      [
+        "330",
+        "Kontula (M)",
+        25.08261,
+        60.236095,
+        36
+      ],
+      [
+        "326",
+        "Tuukkalantie",
+        25.100723,
+        60.238844,
+        7
+      ],
+      [
+        "331",
+        "Lettopolku",
+        25.08553,
+        60.240914,
+        4
+      ],
+      [
+        "332",
+        "Kontulankaari",
+        25.076227,
+        60.243842,
+        12
+      ],
+      [
+        "333",
+        "Kivikonkaari",
+        25.074643,
+        60.239904,
+        5
+      ],
+      [
+        "334",
+        "Varustuksentie",
+        25.066857,
+        60.239131,
+        15
+      ],
+      [
+        "335",
+        "Kurkimäentie",
+        25.062608,
+        60.233194,
+        7
+      ],
+      [
+        "336",
+        "Kivikonlaita",
+        25.054915,
+        60.230462,
+        4
+      ],
+      [
+        "337",
+        "Kivikon liikuntapuisto",
+        25.05247,
+        60.237036,
+        2
+      ],
+      [
+        "338",
+        "Jakomäentie",
+        25.074378,
+        60.253771,
+        6
+      ],
+      [
+        "340",
+        "Jakomäki",
+        25.075906,
+        60.261019,
+        7
+      ],
+      [
+        "339",
+        "Alppikylä",
+        25.064894,
+        60.259431,
+        4
+      ],
+      [
+        "341",
+        "Heikinlaakso",
+        25.072713,
+        60.270197,
+        4
+      ],
+      [
+        "342",
+        "Puistolan VPK",
+        25.057536,
+        60.270086,
+        5
+      ],
+      [
+        "344",
+        "Puistolan asema",
+        25.03435,
+        60.27519,
+        15
+      ],
+      [
+        "346",
+        "Maatullinkuja",
+        25.024692,
+        60.276237,
+        10
+      ],
+      [
+        "348",
+        "Siltamäki",
+        24.989397,
+        60.274467,
+        6
+      ],
+      [
+        "350",
+        "Töyrynummi",
+        24.99299,
+        60.267147,
+        5
+      ],
+      [
+        "351",
+        "Kotinummentie",
+        25.013572,
+        60.267506,
+        7
+      ],
+      [
+        "353",
+        "Helluntairaitti",
+        25.036888,
+        60.263214,
+        4
+      ],
+      [
+        "352",
+        "Tapanilan asema",
+        25.028124,
+        60.263304,
+        6
+      ],
+      [
+        "354",
+        "Saniaiskuja",
+        25.029091,
+        60.259092,
+        11
+      ],
+      [
+        "355",
+        "Halmetie",
+        25.017658,
+        60.260907,
+        7
+      ],
+      [
+        "356",
+        "Laulurastaantie",
+        25.00331,
+        60.260885,
+        7
+      ],
+      [
+        "357",
+        "Vanha Tapanilantie",
+        24.989754,
+        60.259699,
+        2
+      ],
+      [
+        "358",
+        "Syystie",
+        24.998606,
+        60.256671,
+        14
+      ],
+      [
+        "359",
+        "Malmin sairaala",
+        25.002828,
+        60.254159,
+        11
+      ],
+      [
+        "360",
+        "Malmin asema",
+        25.009122,
+        60.252326,
+        31
+      ],
+      [
+        "361",
+        "Huhtakuja",
+        25.013108,
+        60.257563,
+        15
+      ],
+      [
+        "362",
+        "Teerisuontie",
+        25.02149,
+        60.253394,
+        13
+      ],
+      [
+        "364",
+        "Ala-Malmin tori",
+        25.013237,
+        60.250306,
+        39
+      ],
+      [
+        "363",
+        "Väärämäentie",
+        25.029727,
+        60.242693,
+        6
+      ],
+      [
+        "365",
+        "Karviaistie",
+        25.00786,
+        60.246845,
+        5
+      ],
+      [
+        "366",
+        "Tilketori",
+        25.003993,
+        60.249827,
+        5
+      ],
+      [
+        "367",
+        "Karhusuontie",
+        24.987065,
+        60.25178,
+        7
+      ],
+      [
+        "372",
+        "Jokipellontie",
+        24.983321,
+        60.245218,
+        21
+      ],
+      [
+        "368",
+        "Pukinmäen liikuntapuisto",
+        24.991724,
+        60.247732,
+        19
+      ],
+      [
+        "369",
+        "Pukinmäen asema",
+        24.993995,
+        60.243086,
+        42
+      ],
+      [
+        "370",
+        "Rapakiventie",
+        25.001368,
+        60.23932,
+        26
+      ],
+      [
+        "391",
+        "Tollinpolku",
+        24.867711,
+        60.245909,
+        25
+      ],
+      [
+        "373",
+        "Mikkolantie",
+        24.971544,
+        60.235567,
+        16
+      ],
+      [
+        "374",
+        "Etupellonpuisto",
+        24.959449,
+        60.241986,
+        10
+      ],
+      [
+        "375",
+        "Piikintie",
+        24.958144,
+        60.248856,
+        5
+      ],
+      [
+        "376",
+        "Torpparinmäentie",
+        24.944768,
+        60.256881,
+        5
+      ],
+      [
+        "379",
+        "Paloheinän kirjasto",
+        24.941668,
+        60.24951,
+        7
+      ],
+      [
+        "377",
+        "Paloheinän maja",
+        24.918301,
+        60.255236,
+        13
+      ],
+      [
+        "378",
+        "Paloheinäntie",
+        24.923858,
+        60.246992,
+        17
+      ],
+      [
+        "380",
+        "Pirkkolan liikuntapuisto",
+        24.909751,
+        60.232735,
+        29
+      ],
+      [
+        "381",
+        "Maununneva",
+        24.899,
+        60.244409,
+        4
+      ],
+      [
+        "307",
+        "Ulappasilta",
+        25.141046,
+        60.206616,
+        3
+      ],
+      [
+        "382",
+        "Hakuninmaa",
+        24.89707,
+        60.252967,
+        7
+      ],
+      [
+        "383",
+        "Kuninkaantammi",
+        24.892757,
+        60.259256,
+        11
+      ],
+      [
+        "384",
+        "Kalannintie",
+        24.884108,
+        60.252807,
+        1
+      ],
+      [
+        "386",
+        "Kannelmäen liikuntapuisto",
+        24.8788,
+        60.243746,
+        17
+      ],
+      [
+        "385",
+        "Pajupillintie",
+        24.886103,
+        60.243235,
+        14
+      ],
+      [
+        "387",
+        "Kauppakeskus Kaari",
+        24.88948,
+        60.236331,
+        45
+      ],
+      [
+        "388",
+        "Kaustisentie",
+        24.881452,
+        60.237807,
+        9
+      ],
+      [
+        "389",
+        "Kannelmäen asema",
+        24.876647,
+        60.239346,
+        12
+      ],
+      [
+        "371",
+        "Savela",
+        24.991387,
+        60.240495,
+        15
+      ],
+      [
+        "390",
+        "Trumpettikuja",
+        24.86911,
+        60.239156,
+        3
+      ],
+      [
+        "392",
+        "Viljelijäntie",
+        24.857298,
+        60.243233,
+        27
+      ],
+      [
+        "393",
+        "Malminkartanon asema",
+        24.863116,
+        60.247818,
+        23
+      ],
+      [
+        "394",
+        "Tuohipolku",
+        24.857432,
+        60.251565,
+        4
+      ],
+      [
+        "395",
+        "Honkasuo",
+        24.846581,
+        60.255557,
+        4
+      ],
+      [
+        "396",
+        "Malminkartanonhuippu",
+        24.848649,
+        60.250408,
+        9
+      ],
+      [
+        "397",
+        "Hankasuontie",
+        24.847586,
+        60.244744,
+        6
+      ],
+      [
+        "398",
+        "Ajomiehentie",
+        24.851291,
+        60.238882,
+        31
+      ],
+      [
+        "399",
+        "Vähäntuvantie",
+        24.846165,
+        60.232451,
+        22
+      ],
+      [
+        "400",
+        "Kuusisaari",
+        24.856797,
+        60.184508,
+        16
+      ],
+      [
+        "401",
+        "Koivusaari (M)",
+        24.855164,
+        60.163386,
+        27
+      ],
+      [
+        "402",
+        "Bermudankuja",
+        24.910142,
+        60.154904,
+        119
+      ],
+      [
+        "403",
+        "Verkkosaari",
+        24.977548,
+        60.189556,
+        110
+      ],
+      [
+        "404",
+        "Sompasaari",
+        24.976076,
+        60.182931,
+        202
+      ],
+      [
+        "405",
+        "Jollas",
+        25.061668,
+        60.164407,
+        11
+      ]
+    ],
+    "links": [
+      [
+        "125",
+        "404",
+        25,
+        6,
+        389
+      ],
+      [
+        "404",
+        "125",
+        25,
+        9,
+        389
+      ],
+      [
+        "030",
+        "067",
+        14,
+        0,
+        1147
+      ],
+      [
+        "030",
+        "402",
+        14,
+        2,
+        989
+      ],
+      [
+        "030",
+        "059",
+        13,
+        0,
+        764
+      ],
+      [
+        "243",
+        "125",
+        13,
+        0,
+        820
+      ],
+      [
+        "030",
+        "006",
+        12,
+        0,
+        850
+      ],
+      [
+        "259",
+        "255",
+        12,
+        0,
+        577
+      ],
+      [
+        "271",
+        "262",
+        12,
+        2,
+        814
+      ],
+      [
+        "064",
+        "030",
+        11,
+        2,
+        814
+      ],
+      [
+        "201",
+        "030",
+        11,
+        1,
+        744
+      ],
+      [
+        "029",
+        "030",
+        10,
+        4,
+        450
+      ],
+      [
+        "059",
+        "030",
+        10,
+        1,
+        764
+      ],
+      [
+        "126",
+        "134",
+        10,
+        0,
+        1332
+      ],
+      [
+        "143",
+        "054",
+        10,
+        2,
+        425
+      ],
+      [
+        "399",
+        "215",
+        10,
+        0,
+        1137
+      ],
+      [
+        "402",
+        "030",
+        10,
+        2,
+        989
+      ],
+      [
+        "611",
+        "625",
+        9,
+        0,
+        747
+      ],
+      [
+        "625",
+        "611",
+        9,
+        1,
+        747
+      ],
+      [
+        "018",
+        "015",
+        9,
+        3,
+        379
+      ],
+      [
+        "020",
+        "041",
+        9,
+        1,
+        912
+      ],
+      [
+        "030",
+        "005",
+        9,
+        0,
+        1355
+      ],
+      [
+        "041",
+        "020",
+        9,
+        2,
+        912
+      ],
+      [
+        "125",
+        "243",
+        9,
+        0,
+        820
+      ],
+      [
+        "275",
+        "272",
+        9,
+        4,
+        589
+      ],
+      [
+        "519",
+        "527",
+        8,
+        0,
+        698
+      ],
+      [
+        "579",
+        "573",
+        8,
+        3,
+        437
+      ],
+      [
+        "006",
+        "030",
+        8,
+        0,
+        850
+      ],
+      [
+        "044",
+        "045",
+        8,
+        0,
+        548
+      ],
+      [
+        "063",
+        "021",
+        8,
+        1,
+        1508
+      ],
+      [
+        "113",
+        "044",
+        8,
+        2,
+        1928
+      ],
+      [
+        "125",
+        "012",
+        8,
+        0,
+        2266
+      ],
+      [
+        "126",
+        "127",
+        8,
+        7,
+        410
+      ],
+      [
+        "260",
+        "258",
+        8,
+        0,
+        787
+      ],
+      [
+        "404",
+        "202",
+        8,
+        0,
+        1110
+      ],
+      [
+        "525",
+        "519",
+        7,
+        3,
+        401
+      ],
+      [
+        "549",
+        "545",
+        7,
+        0,
+        1099
+      ],
+      [
+        "573",
+        "579",
+        7,
+        2,
+        437
+      ],
+      [
+        "012",
+        "016",
+        7,
+        3,
+        652
+      ],
+      [
+        "016",
+        "012",
+        7,
+        2,
+        652
+      ]
+    ],
+    "counts": [
+      {
+        "method": "all",
+        "n": 11730,
+        "matched": 11070,
+        "eligible": 10557,
+        "gap_100": 35,
+        "gap_200": 33,
+        "gap_500": 10
+      },
+      {
+        "method": "iqr",
+        "n": 1550,
+        "matched": 1464,
+        "eligible": 1203,
+        "gap_100": 3,
+        "gap_200": 3,
+        "gap_500": 2
+      },
+      {
+        "method": "base",
+        "n": 1550,
+        "matched": 1455,
+        "eligible": 942,
+        "gap_100": 15,
+        "gap_200": 13,
+        "gap_500": 3
+      },
+      {
+        "method": "context",
+        "n": 1550,
+        "matched": 1457,
+        "eligible": 945,
+        "gap_100": 13,
+        "gap_200": 12,
+        "gap_500": 3
+      },
+      {
+        "method": "no_od",
+        "n": 1550,
+        "matched": 1464,
+        "eligible": 951,
+        "gap_100": 14,
+        "gap_200": 13,
+        "gap_500": 3
+      },
+      {
+        "method": "no_slot",
+        "n": 1550,
+        "matched": 1461,
+        "eligible": 948,
+        "gap_100": 12,
+        "gap_200": 11,
+        "gap_500": 3
+      },
+      {
+        "method": "no_same",
+        "n": 1550,
+        "matched": 1461,
+        "eligible": 948,
+        "gap_100": 13,
+        "gap_200": 12,
+        "gap_500": 3
+      },
+      {
+        "method": "elapsed",
+        "n": 1550,
+        "matched": 1460,
+        "eligible": 947,
+        "gap_100": 14,
+        "gap_200": 12,
+        "gap_500": 3
+      },
+      {
+        "method": "random",
+        "n": 1550,
+        "matched": 1460,
+        "eligible": 1395,
+        "gap_100": 3,
+        "gap_200": 2,
+        "gap_500": 1
+      },
+      {
+        "method": "balanced",
+        "n": 1550,
+        "matched": 1445,
+        "eligible": 1377,
+        "gap_100": 16,
+        "gap_200": 15,
+        "gap_500": 4
+      }
+    ],
+    "matched": 11070,
+    "eligible": 10557,
+    "stations": 457,
+    "route_count": 7124
+  },
+  "analysis_seconds": 1.875782099999924,
+  "load_seconds": 0.6583016999993561,
+  "coverage": [
+    {
+      "method": "iqr",
+      "name": "全局 IQR",
+      "picked": 1550,
+      "same": 269,
+      "routes": 1398,
+      "origins": 375,
+      "clusters": 4,
+      "max_diff": 12.129186602870814,
+      "mean_diff": 6.41066296194159
+    },
+    {
+      "method": "base",
+      "name": "基础孤立森林",
+      "picked": 1550,
+      "same": 529,
+      "routes": 1130,
+      "origins": 375,
+      "clusters": 4,
+      "max_diff": 28.296296296296298,
+      "mean_diff": 14.797759736135138
+    },
+    {
+      "method": "context",
+      "name": "分层孤立森林",
+      "picked": 1550,
+      "same": 528,
+      "routes": 1171,
+      "origins": 375,
+      "clusters": 4,
+      "max_diff": 27.296296296296298,
+      "mean_diff": 14.765501671619008
+    },
+    {
+      "method": "no_od",
+      "name": "移除站点对",
+      "picked": 1550,
+      "same": 529,
+      "routes": 1170,
+      "origins": 378,
+      "clusters": 4,
+      "max_diff": 28.296296296296298,
+      "mean_diff": 14.797759736135138
+    },
+    {
+      "method": "no_slot",
+      "name": "移除时段分组",
+      "picked": 1550,
+      "same": 529,
+      "routes": 1170,
+      "origins": 377,
+      "clusters": 4,
+      "max_diff": 28.296296296296298,
+      "mean_diff": 14.797759736135138
+    },
+    {
+      "method": "no_same",
+      "name": "合并同站参照",
+      "picked": 1550,
+      "same": 529,
+      "routes": 1164,
+      "origins": 367,
+      "clusters": 4,
+      "max_diff": 28.296296296296298,
+      "mean_diff": 14.797759736135138
+    },
+    {
+      "method": "elapsed",
+      "name": "按时间戳时长重训",
+      "picked": 1550,
+      "same": 529,
+      "routes": 1160,
+      "origins": 366,
+      "clusters": 4,
+      "max_diff": 28.296296296296298,
+      "mean_diff": 14.797759736135138
+    },
+    {
+      "method": "random",
+      "name": "随机对照",
+      "picked": 1550,
+      "same": 68,
+      "routes": 1411,
+      "origins": 347,
+      "clusters": 4,
+      "max_diff": 3.951219512195122,
+      "mean_diff": 1.1015011747195456
+    },
+    {
+      "method": "balanced",
+      "name": "分组配额",
+      "picked": 1550,
+      "same": 70,
+      "routes": 1357,
+      "origins": 368,
+      "clusters": 4,
+      "max_diff": 0.48514851485148514,
+      "mean_diff": 0.24712288285385775
+    }
+  ],
+  "review": {
+    "total": 257,
+    "answered": 0,
+    "complete": false,
+    "days": [
+      "2025-08-13",
+      "2025-08-17"
+    ],
+    "metrics": []
+  },
+  "runtime": {
+    "software": "1.0.0",
+    "python": "3.13.7",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0"
+  }
+}

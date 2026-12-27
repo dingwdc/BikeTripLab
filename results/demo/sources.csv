@@ -1,0 +1,2 @@
+﻿file,sha256,raw,valid,invalid,overlap,same,exact_seconds,duration_source,distance_unit,duration_unit,timezone,encoding,median_seconds,median_meters,duplicate,bad_time,time_order,bad_station,bad_distance,bad_duration
+hsl-demo.csv.gz,0fe1db1234ada85e75c9de467f7327d79bbfcf359940e889d31a309cc9124adf,48000,47029,971,25,2036,1456,column,m,s,Europe/Helsinki,utf-8-sig,705.0,2125.0,0,0,0,0,971,25

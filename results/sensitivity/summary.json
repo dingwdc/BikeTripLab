@@ -1,0 +1,55 @@
+{
+  "seeds": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ],
+  "budgets": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "minimum": 30,
+  "software": {
+    "software": "1.0.0",
+    "python": "3.13.7",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0"
+  },
+  "explanation": "Post-hoc sensitivity analysis, not a new holdout. Frozen time splits and historical references. Five forest seeds, all 10 unordered seed pairs per month and method, daily top 50. Budgets vary only for the original seed. Discrepancies are NOT confirmed fraud.",
+  "jaccard": [
+    {
+      "month": "2025-08",
+      "method": "balanced",
+      "min": 0.7785427423981641,
+      "mean": 0.8108752592763693,
+      "max": 0.8452380952380952
+    },
+    {
+      "month": "2025-08",
+      "method": "context",
+      "min": 0.6912165848336062,
+      "mean": 0.7449173735521457,
+      "max": 0.770416904625928
+    },
+    {
+      "month": "2025-09",
+      "method": "balanced",
+      "min": 0.7793594306049823,
+      "mean": 0.8076740762162258,
+      "max": 0.8393623543838136
+    },
+    {
+      "month": "2025-09",
+      "method": "context",
+      "min": 0.7191977077363897,
+      "mean": 0.7697402096167762,
+      "max": 0.7964071856287425
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+﻿file,sha256,raw,valid,invalid,overlap,same,exact_seconds,duration_source,distance_unit,duration_unit,timezone,encoding,median_seconds,median_meters,duplicate,bad_time,time_order,bad_station,bad_distance,bad_duration
+2025-05.csv,4c0484fb05a3c9aa4295f510ca072877312c41a2c7e40412daabe19c346cb0ac,376140,369914,6226,121,14122,10795,column,m,s,Europe/Helsinki,utf-8-sig,669.0,2064.0,0,0,0,0,6226,121
+2025-06.csv,1fe647e645f423805bbea4166527427579c4580fc73c85d6877891dde94b7e23,387257,379718,7539,88,16065,12342,column,m,s,Europe/Helsinki,utf-8-sig,706.0,2156.0,0,2,0,0,7537,88
+2025-07.csv,2875bd1fe5d3d2a0be222bee4a7dbe8f12a227a91653f8892a7695f349000419,508931,497180,11751,327,23164,17374,column,m,s,Europe/Helsinki,utf-8-sig,764.0,2252.0,0,1,1,0,11750,326
+2025-08.csv,e10cb5b4b1ec177738be7ca3599c023850e46f91df8fbd2d6badd021b9926956,465734,455687,10047,379,19838,14825,column,m,s,Europe/Helsinki,utf-8-sig,699.0,2093.0,0,1,0,0,10046,379
+2025-09.csv,e89cf59968e1b9aa9515d01541e14cab55e7416408495ae963ab5c92a45330e4,326295,319745,6550,38,13591,8813,column,m,s,Europe/Helsinki,utf-8-sig,651.0,1988.0,0,7,0,0,6543,38

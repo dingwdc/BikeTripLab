@@ -1,0 +1,144 @@
+{
+  "experiment": "First N records from the verified HSL June 2025 file. Chronological split per import. Default model parameters and enrich. Serial, fresh process, one thread per numeric library. Wall time excludes interpreter/import startup, database persistence, download, CSV slicing and export. Peak working set is lifetime process peak including interpreter and imports (MiB).",
+  "repeats": 3,
+  "machine": {
+    "platform": "Windows",
+    "os_version": "10.0.26200",
+    "cpu": "AMD Ryzen 9 7845HX with Radeon Graphics",
+    "cores": 12,
+    "threads": 24,
+    "memory_gib": 31.2,
+    "software": {
+      "software": "1.0.0",
+      "python": "3.13.7",
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scikit_learn": "1.8.0"
+    }
+  },
+  "results": [
+    {
+      "n": 20000,
+      "runs": [
+        {
+          "raw": 20000,
+          "valid": 19635,
+          "test": 4909,
+          "load_s": 0.2649762000000919,
+          "analyze_s": 1.1938915999999153,
+          "total_s": 1.4588678000000073,
+          "peak_mib": 209.109375
+        },
+        {
+          "raw": 20000,
+          "valid": 19635,
+          "test": 4909,
+          "load_s": 0.2569272999999157,
+          "analyze_s": 1.2413668999997753,
+          "total_s": 1.498294199999691,
+          "peak_mib": 209.3671875
+        },
+        {
+          "raw": 20000,
+          "valid": 19635,
+          "test": 4909,
+          "load_s": 0.26535560000047553,
+          "analyze_s": 1.2411818999999014,
+          "total_s": 1.506537500000377,
+          "peak_mib": 209.76953125
+        }
+      ],
+      "median": {
+        "raw": 20000,
+        "valid": 19635,
+        "test": 4909,
+        "load_s": 0.2649762000000919,
+        "analyze_s": 1.2411818999999014,
+        "total_s": 1.498294199999691,
+        "peak_mib": 209.3671875
+      }
+    },
+    {
+      "n": 100000,
+      "runs": [
+        {
+          "raw": 100000,
+          "valid": 98193,
+          "test": 24548,
+          "load_s": 1.2187248000000181,
+          "analyze_s": 3.0152023999999074,
+          "total_s": 4.2339271999999255,
+          "peak_mib": 256.9296875
+        },
+        {
+          "raw": 100000,
+          "valid": 98193,
+          "test": 24548,
+          "load_s": 1.2379903999999442,
+          "analyze_s": 3.0793326000002708,
+          "total_s": 4.317323000000215,
+          "peak_mib": 256.78515625
+        },
+        {
+          "raw": 100000,
+          "valid": 98193,
+          "test": 24548,
+          "load_s": 1.2229607999997825,
+          "analyze_s": 3.0051635999998325,
+          "total_s": 4.228124399999615,
+          "peak_mib": 255.5078125
+        }
+      ],
+      "median": {
+        "raw": 100000,
+        "valid": 98193,
+        "test": 24548,
+        "load_s": 1.2229607999997825,
+        "analyze_s": 3.0152023999999074,
+        "total_s": 4.2339271999999255,
+        "peak_mib": 256.78515625
+      }
+    },
+    {
+      "n": 387257,
+      "runs": [
+        {
+          "raw": 387257,
+          "valid": 379718,
+          "test": 94930,
+          "load_s": 5.155447500000264,
+          "analyze_s": 9.02018070000031,
+          "total_s": 14.175628200000574,
+          "peak_mib": 419.76953125
+        },
+        {
+          "raw": 387257,
+          "valid": 379718,
+          "test": 94930,
+          "load_s": 5.144059399999605,
+          "analyze_s": 9.37049399999978,
+          "total_s": 14.514553399999386,
+          "peak_mib": 420.1640625
+        },
+        {
+          "raw": 387257,
+          "valid": 379718,
+          "test": 94930,
+          "load_s": 5.016706599999452,
+          "analyze_s": 8.98840680000012,
+          "total_s": 14.005113399999573,
+          "peak_mib": 419.94921875
+        }
+      ],
+      "median": {
+        "raw": 387257,
+        "valid": 379718,
+        "test": 94930,
+        "load_s": 5.144059399999605,
+        "analyze_s": 9.02018070000031,
+        "total_s": 14.175628200000574,
+        "peak_mib": 419.94921875
+      }
+    }
+  ]
+}

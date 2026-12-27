@@ -1,0 +1,27 @@
+[project]
+name = "biketriplab"
+version = "1.0.0"
+description = "Reproducible, station-aware bike trip anomaly ranking and pattern analysis"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["biketriplab"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.package-data]
+biketriplab = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 104
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

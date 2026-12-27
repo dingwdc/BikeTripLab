@@ -1,0 +1,14 @@
+{
+  "seed": 2027,
+  "replicates": 10000,
+  "software": {
+    "software": "1.0.0",
+    "python": "3.13.7",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0"
+  },
+  "description": "Post-hoc paired controls, not an additional holdout. All methods receive the same daily same/different-station allocation of 50 slots. A gap counts only eligible observations with distance under 80 percent of the geodesic and shortfall >200 m. The other flag is an absolute clock discrepancy >60 s. Neither is a ground truth label.",
+  "uncertainty": "Percentile 95% intervals from resampling whole paired return dates with replacement, conditional on the observed season and fixed models. Unit: difference in daily number of flags per 50 reviews, context minus comparator. Serial dependence and exploratory multiple comparisons limit inference.",
+  "hours": "Group shares of departure hour among trips RETURNED within each test month, by departure weekend status. Monday to Friday includes holidays."
+}

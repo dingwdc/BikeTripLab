@@ -1,0 +1,89 @@
+{
+  "purpose": "Post-hoc validation range exploration only. No test data or model changes.",
+  "inputs": {
+    "2025-05": {
+      "size": 33132112,
+      "sha256": "4c0484fb05a3c9aa4295f510ca072877312c41a2c7e40412daabe19c346cb0ac"
+    },
+    "2025-06": {
+      "size": 34075651,
+      "sha256": "1fe647e645f423805bbea4166527427579c4580fc73c85d6877891dde94b7e23"
+    },
+    "2025-07": {
+      "size": 44750359,
+      "sha256": "2875bd1fe5d3d2a0be222bee4a7dbe8f12a227a91653f8892a7695f349000419"
+    }
+  },
+  "return_before": "2025-08-01",
+  "timezone": "Europe/Helsinki",
+  "splits": {
+    "history": {
+      "count": 369706,
+      "start": "2025-05-01T00:05:10+03:00",
+      "end": "2025-05-31T23:59:50+03:00"
+    },
+    "train": {
+      "count": 379771,
+      "start": "2025-06-01T00:00:01+03:00",
+      "end": "2025-06-30T23:59:51+03:00"
+    },
+    "validation": {
+      "count": 497124,
+      "start": "2025-07-01T00:00:16+03:00",
+      "end": "2025-07-31T23:59:34+03:00"
+    }
+  },
+  "seed": 2027,
+  "slot_hours": 4,
+  "history_distance_quantiles": 12,
+  "levels": [
+    "参照不足",
+    "站点对 · 时段 · 星期类型",
+    "相同站点对",
+    "里程段 · 时段",
+    "相近里程"
+  ],
+  "cluster_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "silhouette_sample": 1800,
+  "original_fixed": {
+    "minimum": 30,
+    "k": 8
+  },
+  "original_validation_check": {
+    "thresholds": {
+      "rows": 3,
+      "fields": [
+        "minimum",
+        "mae_log",
+        "coverage"
+      ],
+      "max_abs_error": 0.0
+    },
+    "clusters": {
+      "rows": 6,
+      "fields": [
+        "k",
+        "silhouette",
+        "ari",
+        "smallest",
+        "merit"
+      ],
+      "max_abs_error": 0.0
+    }
+  },
+  "expanded_grid_best": {
+    "minimum": 400,
+    "k": 9
+  },
+  "software": {
+    "software": "1.0.0",
+    "python": "3.13.7",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0"
+  }
+}

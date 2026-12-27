@@ -1,0 +1,604 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 BikeTripLab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Trip records © City Bike Finland via HSL, CC BY 4.0. Retrieved 2026-12-27.
+Filtered, grouped, scored and summarized. Full attribution and links are in the page.
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="浏览 2025 年 8 至 9 月的共享单车候选行程。查看分组配额对日内排名的影响，核对历史参照和原始文件位置。">
+<title>共享单车复核名单 · BikeTripLab</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#133446;--text:#254556;--dim:#536d76;--green:#08775b;--tint:#e3f5ee;--stroke:#dbe6e4;--base:#f4f8f7;--white:#fff;--orange:#995318;--numbers:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light;font:15px/1.56 "Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);background:var(--base);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,dl,dd,figure{margin:0}
+input,button,select{font:inherit;color:inherit}
+button,select{cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;padding:0}
+button[disabled]{cursor:default;opacity:.42}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid #da822e;outline-offset:2px}
+svg{display:block;flex:none}
+.wrap{width:min(1190px,calc(100% - 76px));margin:auto}
+.navbar{background:#fff;border-bottom:1px solid var(--stroke)}
+.nav,.brand,.actions,.intro,.bar-title,.tools,.list-title,.pager,.buttons,.close-top,.flow,.ends,.rank-track,.foot-controls{display:flex;align-items:center}
+.nav,.intro,.bar-title,.list-title,.pager,.close-top,.foot-controls{justify-content:space-between}
+.nav{height:66px}
+.brand{font-family:var(--numbers);font-size:22px;font-weight:720;letter-spacing:-.7px;line-height:1}
+.brand svg{width:36px;margin-right:10px}
+.brand span{color:var(--green)}
+.actions{gap:20px;font-size:13px}
+.readonly{display:flex;gap:7px;align-items:center;color:var(--dim)}
+.readonly i{width:7px;height:7px;border-radius:100%;background:#308b73}
+.help{display:flex;gap:7px;align-items:center;padding:7px 12px;background:white;border:1px solid #cfdddc;border-radius:9px;font-weight:600}
+.help:hover,.control:hover,.icon:hover{background:var(--base)}
+.intro{gap:22px;padding:31px 0 23px}
+h1{font-size:29px;line-height:1.35;letter-spacing:.3px}
+.intro p{color:var(--dim);font-size:14px;margin-top:7px}
+.intro p span::before{content:' · '}
+.tabs,.seg{display:flex;align-items:stretch;flex:none;border:1px solid #d3e1df;border-radius:11px;background:white;padding:4px;gap:3px}
+.tabs button{min-height:38px;border-radius:8px;padding:7px 20px;line-height:1.4;color:var(--dim);font-weight:600;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--green);color:white}
+.tabs button[aria-pressed=false]:hover,.seg button[aria-pressed=false]:hover{background:#eff7f4}
+.overview{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(335px,1fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--stroke);border-radius:17px;box-shadow:0 3px 9px #16473b03}
+.chart{padding:21px 23px 19px;min-width:0}
+h2{font-size:17px;letter-spacing:.25px;line-height:1.4}
+.hint,.clear-cluster{font-size:12px;line-height:1.5;color:var(--dim)}
+.clear-cluster{font-weight:600;color:var(--green)}
+.bar-title{gap:10px;margin-bottom:10px}
+.chart-list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:1px;margin:0 -7px}
+.cbar{display:grid;grid-template-columns:112px minmax(12px,1fr) 34px;align-items:center;gap:7px;min-width:0;height:36px;border-radius:7px;font-size:13px;padding:0 7px}
+.cbar:hover{background:#f2f7f6}
+.cbar[aria-pressed=true]{background:var(--tint);color:#07553f;box-shadow:inset 0 0 0 1px #80c8b3}
+.cbar .label{display:flex;align-items:center;gap:7px;text-align:left;white-space:nowrap}
+.badge{display:inline-grid;place-items:center;flex:none;background:#edf4f3;color:#4c6872;font:600 11px var(--numbers);height:19px;width:19px;border-radius:6px}
+.track{height:9px;flex:1;min-width:0;display:block;background:#eef4f2;border-radius:4px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:4px;background:var(--green)}
+.cbar b{font:600 14px var(--numbers);text-align:right}
+.bars-info{font-size:12px;color:var(--dim);margin-top:9px}
+.dark{isolation:isolate;position:relative;overflow:hidden;padding:21px 24px 18px;background:#103748;color:#fff;border-color:#103748;display:flex;flex-direction:column;justify-content:space-between}
+.dark::before{content:"";width:126px;height:126px;position:absolute;z-index:-1;right:-31px;top:-75px;border-radius:50%;box-shadow:0 0 0 1px #73cdbd4a,0 0 0 13px #103748,0 0 0 14px #73cdbd36,0 0 0 26px #103748,0 0 0 27px #73cdbd25,0 0 0 39px #103748,0 0 0 40px #73cdbd19}
+.dark h2{font-size:16px}
+.mini-table{display:grid;grid-template-columns:1fr 60px 24px 70px;row-gap:9px;column-gap:9px;align-items:center;margin:12px 0}
+.mini-table span{font-size:13px;color:#e0ebee}
+.mini-table .small{font-size:12px;color:#b9d2d8;text-align:right}
+.mini-table b{font:600 21px/1.2 var(--numbers);text-align:right}
+.mini-table b.new{color:#8ff1c9}
+.mini-table .arr{text-align:right;color:#9cc9cb;font-size:18px}
+.bottom-note{border-top:1px solid #ffffff2e;font-size:12px;color:#d2e7e9;padding-top:12px;line-height:1.6}
+.bottom-note strong{color:#abf3d4;font-weight:600}
+.list{margin-top:19px;overflow:hidden;scroll-margin-top:10px}
+.list-title{gap:14px;padding:19px 23px 17px;flex-wrap:wrap}
+.list-name{display:flex;align-items:center;gap:10px}
+.count{font:600 14px var(--numbers);border-radius:7px;color:var(--green);background:var(--tint);padding:4px 8px}
+.tools{gap:10px;flex-wrap:wrap}
+.search{position:relative;display:flex;align-items:center;gap:4px}
+.search input,select{background:white;border:1px solid #d2dfdd;border-radius:9px;height:37px;font-size:13px;color:var(--ink)}
+.search input{width:176px;padding:0 8px 0 34px}
+.search input::placeholder{color:#61797f}
+.search svg{position:absolute;left:11px;color:#58737a;pointer-events:none}
+select{min-width:120px;padding:0 7px 0 10px}
+.seg{padding:3px;gap:0;border-color:#d2dfdd;border-radius:9px}
+.seg button{border-radius:6px;min-height:29px;padding:3px 13px;color:#4d6a74;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--tint);color:#075a46;font-weight:600}
+.reset{color:var(--green);font-weight:600;font-size:13px;min-height:35px;padding:0 3px}
+.reset:hover,.clear-cluster:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;table-layout:fixed;border-spacing:0}
+th,td{font-size:13px;text-align:left;padding:13px 9px;white-space:nowrap;font-weight:450}
+th:first-child,td:first-child{padding-left:23px}
+th:last-child,td:last-child{padding-right:23px}
+th{background:#f6f9f9;color:#516d76;border-block:1px solid #e5ebeb;padding-block:11px;font-size:12px;font-weight:550}
+td{color:var(--text);border-bottom:1px solid #e7efed;font:14px var(--numbers),"Microsoft YaHei UI",sans-serif}
+td.compact{font-size:13px}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr:focus-within{background:#f1faf6}
+th.end,td.end{text-align:right}
+.od{display:flex;align-items:center;gap:9px;color:#153e4e;font-weight:600}
+.od i{font-size:14px;color:#88a4ad;font-style:normal}
+.tag{font-size:11px;color:#1a6a56;border-radius:5px;background:#e6f4ef;padding:3px 6px;line-height:1.4}
+.tag.loop{color:#8f4f15;background:#fff1de}
+.grey{font-size:12px;color:#657d85}
+.cause{color:#86501d;font-size:13px}
+.ranks{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.ranks i{font-style:normal;color:#89a5ad}
+.ranks strong{min-width:26px;border-radius:5px;color:var(--green);font:700 15px var(--numbers)}
+.open-row{font-size:13px;color:var(--green);display:inline-flex;align-items:center;gap:3px;padding:5px 0;font-weight:600}
+.open-row:hover{text-decoration:underline}
+.nodata{display:grid;justify-items:center;gap:9px;padding:48px 12px;color:var(--dim)}
+.nodata strong{font-size:16px;color:var(--ink)}
+.pager{padding:15px 23px;gap:12px;font-size:13px;color:var(--dim)}
+.buttons{gap:6px}
+.page-num,.control{font:600 13px var(--numbers);min-width:32px;color:var(--text);height:32px;display:inline-grid;place-items:center;border:1px solid var(--stroke);border-radius:8px}
+.page-num:hover{background:var(--base)}
+.page-num[aria-current]{background:var(--green);border-color:var(--green);color:white}
+footer{padding:19px 0 31px;font-size:12px;line-height:1.8;color:var(--dim)}
+[hidden]{display:none!important}
+.only-mobile{display:none}
+dialog{width:min(465px,100%);max-width:100%;height:100%;max-height:100%;padding:0;margin:0 0 0 auto;color:var(--ink);border:none;box-shadow:-10px 0 80px #002d3820;background:white}
+dialog::backdrop{background:#0a283c61;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.sheet{height:100%;display:flex;flex-direction:column}
+.close-top,.foot-controls{padding:18px 24px;gap:12px}
+.close-top{border-bottom:1px solid var(--stroke)}
+.close-top h2{font-size:20px}
+.close-top p{font-size:13px;color:var(--dim);padding-top:3px}
+.icon{border:1px solid var(--stroke);border-radius:50%;width:36px;height:36px;flex:none;display:grid;place-items:center}
+.drawer{flex:1;min-height:0;overflow:auto;padding:20px 24px 16px;line-height:1.7;font-size:14px;overscroll-behavior:contain}
+.drawer p{color:#516a72;font-size:13px}
+.drawer h3{font-size:15px;line-height:1.45;margin:21px 0 9px}
+.drawer h3:first-child{margin-top:0}
+.tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+.tags .tag{font-size:12px;padding:4px 8px}
+.tag.light{color:#35596e;background:#edf3f7}
+.route{display:grid;gap:14px}
+.route .station{padding-left:21px;position:relative}
+.station::before{position:absolute;content:"";width:8px;height:8px;border:2px solid var(--green);border-radius:100%;left:0;top:7px;background:white}
+.station:first-child::after{content:"";position:absolute;left:5px;bottom:-21px;top:20px;border-left:2px dotted #b8cdcb}
+.station:last-child::before{border-color:#ce792e}
+.station b{font-size:15px;overflow-wrap:anywhere}
+.station .id{font-family:var(--numbers);font-size:13px;margin-right:8px;color:var(--green)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.metrics>div{background:var(--base);padding:10px 12px;border-radius:9px}
+.metrics dt{font-size:12px;color:var(--dim)}
+.metrics dd{font-size:15px;font-weight:600;line-height:1.4;padding-top:4px}
+.rank-track{border:1px solid #d4e9e0;background:#f2faf6;justify-content:space-between;border-radius:12px;padding:13px 19px;margin:10px 0}
+.rank-track div{display:grid;text-align:center;color:var(--dim);font-size:12px}
+.rank-track b{font:650 23px var(--numbers);color:var(--ink)}
+.rank-track div:last-child b{color:var(--green)}
+.rank-track>span{font-size:20px;color:var(--green)}
+.scale{display:flex;align-items:center;gap:9px;font-size:12px;margin:10px 0;color:var(--dim)}
+.scale b{text-align:right;width:84px;color:var(--ink);font-weight:600}
+.scale .track{height:8px}
+.foot-controls{border-top:1px solid var(--stroke);font-size:13px;color:var(--dim);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.foot-controls button{padding-inline:14px;height:37px}
+.drawer .muted{font-size:12px;line-height:1.65;color:var(--dim);margin-top:14px}
+.info p+p{margin-top:12px}
+.info a{overflow-wrap:anywhere}
+.info strong{color:var(--ink)}
+@media(max-width:1050px){
+  .wrap{width:calc(100% - 48px)}
+  .overview{gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(295px,1fr)}
+  .chart,.dark{padding:18px}
+  .chart-list{column-gap:8px}
+  .cbar{grid-template-columns:105px minmax(12px,1fr) 28px;gap:6px}
+  .cbar .label{gap:5px}
+  .hide-mid{display:none}
+  .mini-table{column-gap:4px;grid-template-columns:minmax(0,1fr) 58px 22px 62px}
+  th,td{padding-inline:6px}
+}
+@media(max-width:900px){
+  .overview{grid-template-columns:1fr}
+  .dark{display:grid;grid-template-columns:1.1fr 1fr;column-gap:15px;align-items:center;row-gap:6px}
+  .dark h2{grid-column:1;grid-row:1}
+  .bottom-note{grid-column:1;grid-row:2;border:none;padding:0}
+  .mini-table{grid-column:2;grid-row:1/3;margin:0;row-gap:5px}
+  .cbar{height:34px}
+  .list-title{padding:16px 18px}
+  .tools{gap:8px}
+  .seg button{padding-inline:10px}
+  .search input{width:151px}
+  th:first-child,td:first-child{padding-left:17px}
+  th:last-child,td:last-child{padding-right:17px}
+  .hide-tablet{display:none}
+  .intro p{max-width:420px}
+  .tabs button{padding-inline:15px}
+  .od{gap:6px}
+}
+@media(max-width:735px){
+  .wrap{width:calc(100% - 30px)}
+  .nav{height:58px}
+  .brand{font-size:19px}
+  .brand svg{width:31px;margin-right:8px}
+  .actions{gap:10px}
+  .readonly{display:none}
+  .help{font-size:12px;padding:6px 9px}
+  .intro{display:block;padding:20px 0 15px}
+  .intro p{font-size:13px;max-width:none;margin-top:6px}
+  .intro p span{display:block}
+  .intro p span::before{display:none}
+  h1{font-size:23px}
+  .tabs{margin-top:13px}
+  .tabs button{flex:1;font-size:13px;min-height:34px;padding:6px}
+  .overview{gap:12px}
+  .panel{border-radius:14px}
+  .chart,.dark{padding:15px 16px}
+  .chart-list{column-gap:6px;row-gap:2px;margin:0 -5px}
+  .bar-title{margin-bottom:8px}
+  .cbar{height:39px;padding:4px 5px;grid-template-columns:auto 30px;grid-template-rows:18px 5px;gap:4px}
+  .cbar .track{height:5px;grid-column:1/3;grid-row:2}
+  .cbar .badge{display:none}
+  .cbar b{font-size:13px}
+  .cbar .label{font-size:12px}
+  .bars-info{font-size:11px;margin-top:7px}
+  .dark{display:block}
+  .dark h2,h2{font-size:16px}
+  .mini-table{row-gap:1px;margin:4px 0 7px;grid-template-columns:1fr 62px 23px 65px}
+  .mini-table b{font-size:18px}
+  .bottom-note{font-size:12px}
+  .list{margin-top:12px}
+  .list-title{padding:15px 16px 13px;gap:12px}
+  .list-name{width:100%}
+  .tools{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 79px auto;gap:8px}
+  .seg{grid-column:1/3;grid-row:2}
+  .seg button{flex:1;min-height:30px}
+  .search{grid-row:1;grid-column:1}
+  select{grid-row:1;grid-column:2/4}
+  .search input{width:100%;min-width:0}
+  .search input,select{font-size:14px}
+  .reset{grid-row:2;grid-column:3;min-width:43px}
+  .pager{flex-wrap:wrap;justify-content:center;padding:13px;gap:9px}
+  .buttons{gap:5px}
+  .page-num,.control{min-width:30px;height:33px}
+  .pager-text{text-align:center;width:100%}
+  .desktop-table{display:none}
+  .only-mobile{display:block}
+  .mobile-row{width:100%;display:grid;gap:6px;text-align:left;padding:13px 16px;border-top:1px solid #e1eaea}
+  .mobile-row:hover{background:#f6fcfa}
+  .mobile-row:last-child{border-bottom:1px solid #e1eaea}
+  .mobile-row .od{font:650 15px var(--numbers);gap:8px}
+  .mobile-row .tag{font-size:11px;font-family:"Microsoft YaHei UI",sans-serif}
+  .mobile-row .flow{justify-content:space-between;gap:4px;font-size:12px;color:#516c77}
+  .mobile-row .ranks{gap:7px;font-size:13px}
+  .mobile-row .ranks strong{min-width:auto}
+  .mobile-row .extra{font-size:12px;display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--dim)}
+  .mobile-row .extra .cause{font-size:12px}
+  .mobile-row .extra svg{margin-left:auto}
+  .mobile-row .metric{font-weight:600;color:#264958}
+  .close-top,.drawer,.foot-controls{padding-inline:18px}
+  .foot-controls button{padding-inline:10px}
+}
+@media(max-width:372px){
+ .wrap{width:calc(100% - 22px)}
+ .dark,.chart,.list-title,.mobile-row{padding-inline:12px}
+ .tools{grid-template-columns:minmax(0,1fr) 61px auto}
+ .search input,select{font-size:13px}
+ .cbar{gap:2px}
+ .cbar .label{font-size:11px}
+ .hint{font-size:11px}
+ .buttons{gap:3px}
+ .mini-table{grid-template-columns:1fr 54px 18px 54px}
+ .pager{padding-inline:8px}
+ .cbar b{font-size:12px}
+ .drawer,.close-top,.foot-controls{padding-inline:14px}
+ .metrics>div{padding:9px}
+}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <div class="wrap nav">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="17" fill="#09775c"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="34" r="8"/><circle cx="41" cy="34" r="8"/><path d="M15 34l9-15 7 15H15m16 0 5-13H25m16 13-7-20h6M20 16h7"/></g><circle cx="31" cy="34" r="3.4" fill="#caff88"/></svg>
+      BikeTrip<span>Lab</span>
+    </div>
+    <div class="actions">
+      <span class="readonly"><i></i>离线可用 · 只读</span>
+      <button class="help" id="help"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 8.7v6M10 5.5v1.4"/></svg>方法与来源</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>共享单车复核名单</h1><p id="summary">2025 年 8 至 9 月 · 赫尔辛基与埃斯波</p></div>
+    <div class="tabs" role="group" aria-label="选择测试月份">
+      <button type="button" data-month="8" aria-pressed="true">8 月探索</button>
+      <button type="button" data-month="9" aria-pressed="false">9 月复验</button>
+    </div>
+  </div>
+  <noscript><p>此页面需要启用 JavaScript。数据均保存在此文件中，无需联网。</p></noscript>
+  <div class="overview">
+    <section class="panel chart">
+      <div class="bar-title">
+        <h2>候选行程的行为模式</h2>
+        <span class="hint" id="chartHint">点选条形筛选</span>
+        <button class="clear-cluster" id="unselect" hidden>清除模式筛选 ×</button>
+      </div>
+      <div id="bars" class="chart-list" role="group" aria-label="按行为簇筛选"></div>
+      <p id="barNote" class="bars-info"></p>
+    </section>
+    <section class="panel dark">
+      <h2 id="comparison">全月名单对比</h2>
+      <div class="mini-table">
+        <span></span><span class="small">分层森林</span><span></span><span class="small">分组配额</span>
+        <span>同站借还（条）</span><b id="oldSame"></b><span class="arr">→</span><b class="new" id="newSame"></b>
+        <span>有向站点对（对）</span><b id="oldPairs"></b><span class="arr">→</span><b class="new" id="newPairs"></b>
+      </div>
+      <p class="bottom-note" id="finding"></p>
+    </section>
+  </div>
+  <section class="panel list" id="list">
+    <div class="list-title">
+      <div class="list-name"><h2>配额候选</h2><span id="count" class="count" aria-live="polite"></span></div>
+      <div class="tools">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+          <input type="search" placeholder="站号或站名" aria-label="搜索站号或站名" id="search" maxlength="100" autocomplete="off" spellcheck="false">
+        </label>
+        <select id="day" aria-label="选择还车日"><option value="">全部还车日</option></select>
+        <div role="group" aria-label="选择借还类型" class="seg">
+          <button data-type="all" aria-pressed="true">全部</button>
+          <button data-type="same" aria-pressed="false">同站</button>
+          <button data-type="diff" aria-pressed="false">异站</button>
+        </div>
+        <button class="reset" id="reset">重置</button>
+      </div>
+    </div>
+    <div id="results">
+      <div class="desktop-table">
+        <table aria-label="分组配额候选行程，按还车日和配额名次排序">
+          <colgroup><col style="width:13%"><col style="width:18%"><col style="width:10%"><col style="width:12%"><col class="hide-tablet" style="width:13%"><col class="hide-mid" style="width:13%"><col style="width:12%"><col style="width:9%"></colgroup>
+          <thead><tr><th>还车时间</th><th>借车站 → 还车站</th><th>记录里程</th><th>记录时长</th><th class="hide-tablet">行为模式</th><th class="hide-mid">复核线索</th><th class="end">原名次 → 配额后</th><th class="end">证据</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="only-mobile" id="mobile"></div>
+      <div class="pager"><span class="pager-text" id="range"></span><div id="pages" class="buttons" role="navigation" aria-label="翻页"></div></div>
+    </div>
+    <div class="nodata" id="empty" hidden>
+      <strong>当前条件下没有匹配的候选行程</strong>
+      <p class="hint">可换一个行为模式，或重置本月筛选条件。</p><button class="reset" id="resetEmpty">查看本月全部候选</button>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>仅展示预先计算的 3,050 条候选行程。完整数据筛选与模型训练请使用主程序。公开记录没有确认违规的标签。</p>
+  <p>行程 © City Bike Finland，经 <a href="https://dev.hsl.fi/citybikes/od-trips-2025/" target="_blank" rel="noopener noreferrer">HSL</a> 提供，2026 年 12 月 27 日获取。按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 清洗、分区、建模、排序和汇总。</p>
+</footer>
+<dialog id="detail" aria-labelledby="evidenceTitle">
+  <div class="sheet">
+    <div class="close-top"><div><h2 id="evidenceTitle">行程证据</h2><p id="source"></p></div><button class="icon" aria-label="关闭行程证据" data-close autofocus>✕</button></div>
+    <div class="drawer" id="evidence" tabindex="0"></div>
+    <div class="foot-controls"><button class="control" id="prev">← 上一条</button><span id="position" aria-live="polite"></span><button class="control" id="next">下一条 →</button></div>
+  </div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="sheet">
+    <div class="close-top"><div><h2 id="aboutTitle">方法与来源</h2><p>2025 年 8 月探索 · 9 月独立复验</p></div><button class="icon" aria-label="关闭方法与来源" data-close autofocus>✕</button></div>
+    <div class="drawer info" tabindex="0">
+      <h3>这份名单能回答什么？</h3>
+      <p>假设每天可以查 50 条行程，按分层孤立森林得分直接筛选，名额会集中在哪些行程上？把名额按同站与异站比例分配后，每天又会看到哪些记录？</p>
+      <p>两个月分别有 455,786 和 319,740 条测试行程。此页只含分组配额选出的 1,550 条和 1,500 条。点选月份时清除此前的筛选。日期、站号、站名与借还类型会联动更新行为模式图，右侧对照始终统计整个测试月。</p>
+      <h3>怎样得到这些名次？</h3>
+      <p>所有时刻均为赫尔辛基本地时间。以 2025 年 5 月还车数据作为历史参照，6 月拟合模型，7 月验证并校准分数。8 月发现同站借还过于集中，加入配额。9 月沿用原训练与验证方案，再次检查名单构成。</p>
+      <p>对于每笔行程，依次尝试匹配相同有向站点对、出发时段及星期类型，再放宽至同方向站点对、相同里程段与借还类型及出发时段、相同里程段与借还类型。取首个有至少 30 条参照的组。每个时段 4 小时。星期类型区分周一至周五和周末。</p>
+      <p>分层孤立森林结合基础特征和历史组内的时长、均速等特征打分。每天前 k 名中，同站名额取 k 乘当天全部行程的同站比例，再四舍五入。按两组原有先后顺序填入名额。<strong>分数和组内顺序保持不变。</strong></p>
+      <p>MiniBatch K-Means 将行程归为 8 簇。簇名概括训练时的典型特征。查看具体行程须核对实际站号和时间。站点对区分方向，同一方向在统计期间只计一次。</p>
+      <h3>怎样解释结果？</h3>
+      <p>复核线索描述单项偏离，其他特征组合也会影响排名。记录时长和里程已参与打分。覆盖变化、时长差异和分数均不能证明违规或衡量检出率。数据不含支付、用户身份、实际路线或核定的异常标签。</p>
+      <h3>来源与许可</h3>
+      <p><a href="https://dev.hsl.fi/citybikes/od-trips-2025/" target="_blank" rel="noopener noreferrer">Journeys made by city bikes</a> © City Bike Finland，经 Helsinki Region Transport（HSL）提供。2026 年 12 月 27 日取得 2025 年 5 至 9 月的月度行程文件，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 清洗、分区、建模、排序、聚类及汇总。</p>
+      <p>原文件按出发月发布，表头计第一条。分析按还车日切分，跨月行程的来源文件可能早于还车月份。数据提供方未对本项目背书。</p>
+      <p class="muted">页面无外部资源依赖。仅主动点击来源或许可链接时需要联网。原创代码使用 MIT 许可。</p>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="data">__TRIP_DATA_JSON__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent);
+const size=10;
+const byId=(id,txt)=>$(id).textContent=txt;
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const pct=n=>(n*100).toFixed(1)+'%';
+const pad=n=>String(n).padStart(2,'0');
+const total=values=>values.reduce((sum,n)=>sum+n,0);
+const norm=text=>text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const duration=s=>s<60?fmt(s)+' 秒':s<3600?Math.floor(s/60)+' 分 '+s%60+' 秒':(s/3600).toFixed(2)+' 小时';
+const same=r=>r.a===r.b;
+const angle='<svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg>';
+function el(tag,cls='',text=''){
+  const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;
+}
+function press(query,field,value){
+  document.querySelectorAll(query).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[field]===String(value))));
+}
+let mo, batch, page, filter, cluster, selected=[], focusIndex, clusterOrder, searchNames;
+function selectMonth(m){
+  mo=m;batch=data[mo];
+  press('[data-month]','month',mo);
+  $('summary').replaceChildren('2025 年 '+mo+' 月 · 赫尔辛基与埃斯波',el('span','',fmt(total(batch.days))+' 条测试行程，每天选取 50 条供复核'));
+  byId('comparison',mo+' 月全月对比 · 每份名单 '+fmt(batch.rows.length)+' 条');
+  byId('oldSame',fmt(batch.before[0]));byId('newSame',fmt(batch.after[0]));
+  byId('oldPairs',fmt(batch.before[1]));byId('newPairs',fmt(batch.after[1]));
+  $('finding').replaceChildren('配额后多覆盖 ',el('strong','',fmt(batch.after[1]-batch.before[1])+' 对站点'),'。覆盖增加无法证明识别更准确。');
+  $('day').replaceChildren(new Option('全部还车日',''));
+  batch.days.forEach((_,i)=>$('day').add(new Option(mo+' 月 '+(i+1)+' 日','2025-'+pad(mo)+'-'+pad(i+1))));
+  searchNames=Object.fromEntries(Object.entries(batch.stations).map(([id,name])=>[id,norm(name)]));
+  const overall=Array(8).fill(0);
+  batch.rows.forEach(r=>overall[r.cluster]++);
+  clusterOrder=overall.map((_,i)=>i).sort((a,b)=>overall[b]-overall[a]||a-b);
+  reset();
+}
+function reset(){
+  $('search').value='';$('day').value='';filter='all';cluster=null;
+  press('[data-type]','type',filter);applyFilters();
+}
+function applyFilters(){
+  const term=norm($('search').value), date=$('day').value;
+  const matches=id=>id.includes(term)||searchNames[id].includes(term);
+  const pool=batch.rows.filter(r=>(!date||r.end.startsWith(date))
+    &&(filter==='all'||(filter==='same')===same(r))
+    &&(!term||matches(r.a)||matches(r.b)));
+  const counts=Array(8).fill(0);
+  pool.forEach(r=>counts[r.cluster]++);
+  selected=cluster===null?pool:pool.filter(r=>r.cluster===cluster);
+  page=1;
+  byId('count',fmt(selected.length)+' 条');
+  const max=Math.max(1,...counts);
+  const active=document.activeElement.dataset.cluster;
+  $('bars').replaceChildren();
+  clusterOrder.forEach(i=>{
+    const b=el('button','cbar'),t=el('span','label'),track=el('span','track'),fill=el('span','fill');
+    b.dataset.cluster=i;
+    const name=batch.labels[i];
+    b.setAttribute('aria-pressed',String(cluster===i));
+    b.setAttribute('aria-label','簇 '+i+' '+name+'，'+counts[i]+' 条');
+    b.title='簇 '+i+' · '+name+' · '+counts[i]+' 条';
+    t.append(el('span','badge',i),name);
+    fill.style.width=100*counts[i]/max+'%';
+    track.append(fill);b.append(t,track,el('b','',fmt(counts[i])));
+    b.onclick=()=>{cluster=cluster===i?null:i;applyFilters()};
+    $('bars').append(b);
+    if(active===String(i))b.focus({preventScroll:true});
+  });
+  $('unselect').hidden=cluster===null;$('chartHint').hidden=cluster!==null;
+  byId('barNote',cluster===null
+    ?'当前共 '+fmt(pool.length)+' 条。实际借还站以单笔记录为准。'
+    :'已选簇 '+cluster+' · '+batch.labels[cluster]+'，共 '+fmt(selected.length)+' 条。图中保留其余模式供比较。');
+  showPage();
+}
+function showPage(){
+  const n=selected.length, pages=Math.ceil(n/size), offset=(page-1)*size;
+  $('results').hidden=!n;$('empty').hidden=!!n;
+  $('rows').replaceChildren();$('mobile').replaceChildren();$('pages').replaceChildren();
+  if(!n)return;
+  selected.slice(offset,offset+size).forEach((r,k)=>{
+    const index=offset+k;
+    const date=r.end.slice(5,16);
+    const od=el('span','od');
+    od.append(r.a,el('i','','→'),r.b,el('span','tag'+(same(r)?' loop':''),same(r)?'同站':'异站'));
+    od.title=batch.stations[r.a]+' → '+batch.stations[r.b];
+    const ranks=el('span','ranks');ranks.append(String(r.before),el('i','','→'),el('strong','',r.rank));
+    const tr=el('tr');
+    const td=(cls,child)=>{const d=el('td',cls);d.append(child);tr.append(d)};
+    td('compact',date);td('',od);td('',fmt(r.m)+' m');td('',duration(r.s));
+    td('hide-tablet compact',batch.labels[r.cluster]);td('hide-mid cause',r.reason);td('end',ranks);
+    const go=el('button','open-row','查看');
+    go.innerHTML+=angle;
+    go.setAttribute('aria-label','查看 '+date+' '+r.a+' 到 '+r.b+' 的行程证据');
+    td('end',go);
+    tr.onclick=()=>openRow(index);
+    $('rows').append(tr);
+    const card=el('button','mobile-row'), top=el('span','flow'),middle=el('span','flow'),bottom=el('span','extra');
+    const mobileRank=ranks.cloneNode(true);
+    mobileRank.prepend(el('span','grey','名次'));
+    top.append(od.cloneNode(true),mobileRank);
+    middle.append(date,el('span','metric',fmt(r.m)+' m · '+duration(r.s)));
+    bottom.append(batch.labels[r.cluster],el('span','cause',r.reason));bottom.insertAdjacentHTML('beforeend',angle);
+    card.append(top,middle,bottom);card.onclick=()=>openRow(index);$('mobile').append(card);
+  });
+  byId('range','第 '+fmt(offset+1)+'–'+fmt(Math.min(offset+size,n))+' 条，共 '+fmt(n)+' 条');
+  function btn(text,target,label){
+    const b=el('button','page-num',text);
+    b.disabled=target<1||target>pages;
+    if(target===page)b.setAttribute('aria-current','page');
+    b.setAttribute('aria-label',label||'第 '+target+' 页');
+    b.onclick=()=>{
+      if(page===target)return;
+      page=target;showPage();
+      $('list').scrollIntoView({block:'start'});
+      const source=window.innerWidth>735?document.querySelector('.open-row'):document.querySelector('.mobile-row');
+      source?.focus({preventScroll:true});
+    };
+    $('pages').append(b);
+  }
+  btn('‹',page-1,'上一页');
+  const nums=pages<=5?Array.from({length:pages},(_,i)=>i+1):[1,...[page-1,page,page+1].filter(x=>x>1&&x<pages),pages];
+  nums.forEach((n,i)=>{if(i&&n>nums[i-1]+1)$('pages').append(el('span','','…'));btn(String(n),n)});
+  btn('›',page+1,'下一页');
+}
+
+
+const levels=[
+  '', '同方向站点对、出发时段与星期类型相同', '同方向站点对相同',
+  '里程段、同异站类型与出发时段相同','里程段与同异站类型相同'
+];
+function openRow(index){
+  if(index<0||index>=selected.length)return;
+  focusIndex=index;
+  const r=selected[index],day=Number(r.end.slice(8,10))-1,s=batch.same[day],n=batch.days[day];
+  const a=Math.floor(50*s/n+0.5);
+  byId('source',r.source+' · 第 '+fmt(r.line)+' 条记录（含表头）');
+  const root=$('evidence');root.replaceChildren();
+  const tags=el('div','tags');
+  tags.append(el('span','tag loop',r.reason),el('span','tag light','簇 '+r.cluster+' · '+batch.labels[r.cluster]),el('span','tag',same(r)?'同站借还':'异站借还'));
+  const route=el('div','route');
+  [[r.a,r.start,'借车'],[r.b,r.end,'还车']].forEach(([id,time,action])=>{
+    const station=el('div','station'),title=el('b');
+    title.append(el('span','id',id),batch.stations[id]);
+    station.append(title,el('p','',action+' · '+time));route.append(station);
+  });
+  const metrics=el('dl','metrics'),speed=3.6*r.m/r.s;
+  [['记录里程',fmt(r.m)+' 米'],['记录时长',fmt(r.s)+' 秒'],['估算均速',(speed<.01?'小于 0.01':speed.toFixed(2))+' km/h'],['时间跨度减记录时长',(r.delta>0?'+':'')+fmt(r.delta)+' 秒']].forEach(([label,value])=>{
+    const box=el('div');box.append(el('dt','',label),el('dd','',value));metrics.append(box);
+  });
+  const rank=el('div','rank-track');
+  const rankBox=(title,num)=>{const d=el('div','',title);d.append(el('b','',num));return d};
+  rank.append(rankBox('分层森林原名次',r.before),el('span','','→'),rankBox('配额后名次',r.rank));
+  const explanation='当天还车 '+fmt(n)+' 条，其中同站 '+fmt(s)+' 条。按占比四舍五入，50 个名额中同站 '+a+' 个，异站 '+(50-a)+' 个。组内排序不变。';
+  const score='分层森林的校准分数为 '+r.score.toFixed(6)+'。重排保留原分数，分数不能解释为违规概率。';
+  const ref='第 '+r.level+' 层，'+levels[r.level]+'。共匹配 '+fmt(r.n)+' 条历史行程。';
+  const scale=(label,value,highlight)=>{
+    const bar=el('div','scale',label),track=el('span','track'),fill=el('span','fill');
+    fill.style.width=100*value/Math.max(r.s,r.median)+'%';
+    if(!highlight)fill.style.background='#7d9d9f';
+    track.append(fill);bar.append(track,el('b','',fmt(value)+' 秒'));return bar;
+  };
+  root.append(tags,route,metrics,el('h3','','同一还车日的排名'),rank,el('p','',explanation),el('p','muted',score),
+    el('h3','','5 月历史参照'),el('p','',ref),scale('当前行程',r.s,true),scale('历史中位',r.median,false),
+    el('p','','这笔行程的时长和均速在参照组的相对位置分别为 '+pct(r.ptime)+' 和 '+pct(r.pspeed)+'。'),
+    el('p','muted','时间均为赫尔辛基本地时间。此记录仅供复核，未确认违规。'));
+  byId('position',fmt(index+1)+' / '+fmt(selected.length));
+  $('prev').disabled=index===0;$('next').disabled=index===selected.length-1;
+  if(!$('detail').open)$('detail').showModal();
+  root.scrollTop=0;
+}
+$('prev').onclick=()=>openRow(focusIndex-1);
+$('next').onclick=()=>openRow(focusIndex+1);
+$('detail').addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')openRow(focusIndex-1);
+  if(e.key==='ArrowRight')openRow(focusIndex+1);
+});
+$('detail').addEventListener('close',()=>{
+  const target=Math.floor(focusIndex/size)+1;
+  if(page!==target){page=target;showPage()}
+  const buttons=document.querySelectorAll(window.innerWidth>735?'.open-row':'.mobile-row');
+  buttons[focusIndex%size]?.focus();
+});
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('[data-close]').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+});
+$('help').onclick=()=>{$('about').showModal();document.querySelector('.drawer.info').scrollTop=0};
+document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{
+  const m=Number(b.dataset.month);if(m!==mo)selectMonth(m);
+});
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.type;press('[data-type]','type',filter);applyFilters();
+});
+$('day').onchange=applyFilters;$('search').oninput=applyFilters;
+$('reset').onclick=reset;$('resetEmpty').onclick=reset;
+$('unselect').onclick=()=>{cluster=null;applyFilters();$('bars').querySelector('button').focus({preventScroll:true})};
+selectMonth(8);
+</script>
+</body>
+</html>

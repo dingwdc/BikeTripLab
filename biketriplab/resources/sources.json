@@ -1,0 +1,14 @@
+{
+  "provider": "City Bike Finland via HSL",
+  "dataset": "Journeys made by city bikes",
+  "url": "https://www.hsl.fi/en/hsl/open-data",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "accessed": "2026-12-27",
+  "holdout": {"2025-09": {"size": 28730811, "sha256": "e89cf59968e1b9aa9515d01541e14cab55e7416408495ae963ab5c92a45330e4"}},
+  "files": {
+    "2025-05": {"size": 33132112, "sha256": "4c0484fb05a3c9aa4295f510ca072877312c41a2c7e40412daabe19c346cb0ac"},
+    "2025-06": {"size": 34075651, "sha256": "1fe647e645f423805bbea4166527427579c4580fc73c85d6877891dde94b7e23"},
+    "2025-07": {"size": 44750359, "sha256": "2875bd1fe5d3d2a0be222bee4a7dbe8f12a227a91653f8892a7695f349000419"},
+    "2025-08": {"size": 40965131, "sha256": "e10cb5b4b1ec177738be7ca3599c023850e46f91df8fbd2d6badd021b9926956"}
+  }
+}
